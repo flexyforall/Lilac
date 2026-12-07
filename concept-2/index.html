@@ -423,10 +423,11 @@ html.loading .ld{pointer-events:auto}
 .ld .ld-bar i{position:absolute;inset:0;background:linear-gradient(90deg,#6b56eb,#b3a6f7);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(158,143,245,.8)}
 /* three short lines of type, one after another */
 .ld .ld-t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.32em;white-space:nowrap;font:500 34px/1.2 "Instrument Sans",sans-serif;letter-spacing:-.035em;color:#fff;isolation:isolate}
-.ld .ld-t .w{display:inline-block;position:relative;opacity:0;filter:blur(12px);transform:translateY(8px);transition:opacity .6s ease,filter .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
-.ld .ld-t .w.in{opacity:1;filter:none;transform:none}
-.ld .ld-t .g{background:linear-gradient(90deg,#c8bcfc,#8b7bf2 60%,#6b56eb);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ld .ld-t.out{opacity:0;filter:blur(10px);transition:opacity .45s,filter .45s}
+.ld .ld-t .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.ld .ld-t .w>i{display:inline-block;font-style:normal;transform:translate(.3em,118%) rotate(7deg);transform-origin:0 100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.ld .ld-t .w.in>i{transform:none}
+.ld .ld-t .w.up>i{transform:translateY(-118%);transition:transform .45s cubic-bezier(.7,0,.84,0)}
+.ld .ld-t .g>i{background:linear-gradient(90deg,#c8bcfc,#8b7bf2 60%,#6b56eb);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ld .ld-t.cut{opacity:0;transition:none}
 .ld .sh{display:inline-block;width:10px;height:10px;background:#9e8ff5;border-radius:50%;opacity:0;transition:all .28s cubic-bezier(.16,1,.3,1)}
 .ld .sh.in{opacity:1}
@@ -462,9 +463,9 @@ html.loading .ld{pointer-events:auto}
 </style>
 </head>
 <body>
-<div class="ld" id="loader" aria-hidden="true"><div class="ld-col" style="left:0;right:calc(100% - var(--L) - 60px);--d:0.000s"></div><div class="ld-col" style="left:calc(var(--L) + 60px);right:calc(100% - var(--L) - 390px);--d:0.055s"></div><div class="ld-col" style="left:calc(var(--L) + 390px);right:calc(100% - var(--L) - 720px);--d:0.110s"></div><div class="ld-col" style="left:calc(var(--L) + 720px);right:calc(100% - var(--L) - 1050px);--d:0.165s"></div><div class="ld-col" style="left:calc(var(--L) + 1050px);right:calc(100% - var(--L) - 1380px);--d:0.220s"></div><div class="ld-col" style="left:calc(var(--L) + 1380px);right:0;--d:0.275s"></div><div class="ld-stage"><div class="ld-grain"></div><div class="ld-hud tl"><b>Lilac</b> / GPU cloud OS</div><div class="ld-hud br">Loading <b class="pc" id="ldpc">000%</b></div><div class="ld-t ld-t1"><span class="w">Racked</span><span class="w">GPUs</span><span class="w g">sit idle.</span></div>
-<div class="ld-t ld-t2"><span class="w g">Clouds</span><span class="w">need software.</span></div>
-<div class="ld-t ld-t3"><span class="w">So</span><span class="w">we</span><span class="w">built</span><span class="w g">Lilac.</span></div>
+<div class="ld" id="loader" aria-hidden="true"><div class="ld-col" style="left:0;right:calc(100% - var(--L) - 60px);--d:0.000s"></div><div class="ld-col" style="left:calc(var(--L) + 60px);right:calc(100% - var(--L) - 390px);--d:0.055s"></div><div class="ld-col" style="left:calc(var(--L) + 390px);right:calc(100% - var(--L) - 720px);--d:0.110s"></div><div class="ld-col" style="left:calc(var(--L) + 720px);right:calc(100% - var(--L) - 1050px);--d:0.165s"></div><div class="ld-col" style="left:calc(var(--L) + 1050px);right:calc(100% - var(--L) - 1380px);--d:0.220s"></div><div class="ld-col" style="left:calc(var(--L) + 1380px);right:0;--d:0.275s"></div><div class="ld-stage"><div class="ld-grain"></div><div class="ld-hud tl"><b>Lilac</b> / GPU cloud OS</div><div class="ld-hud br">Loading <b class="pc" id="ldpc">000%</b></div><div class="ld-t ld-t1"><span class="w"><i>Racked</i></span><span class="w"><i>GPUs</i></span><span class="w g"><i>sit</i></span><span class="w g"><i>idle.</i></span></div>
+<div class="ld-t ld-t2"><span class="w g"><i>Clouds</i></span><span class="w"><i>need</i></span><span class="w"><i>software.</i></span></div>
+<div class="ld-t ld-t3"><span class="w"><i>So</i></span><span class="w"><i>we</i></span><span class="w"><i>built</i></span><span class="w g"><i>Lilac.</i></span></div>
 <div class="ld-mk"><svg viewBox="0 0 37 37" aria-hidden="true"><path d="M22.8424 1.66456L21.4086 4.10506C20.8037 5.13693 19.6965 5.76903 18.5014 5.76903C17.3063 5.76903 16.199 5.13484 15.5941 4.10506L14.1604 1.66456C13.0427 -0.238021 10.4285 -0.572911 8.8671 0.988504L8.34384 1.51177C7.02731 2.8283 7.02731 4.96321 8.34384 6.28183L14.062 12C14.6941 12.6321 15.5523 12.988 16.446 12.988H20.5547C21.4484 12.988 22.3065 12.6321 22.9386 12L28.6568 6.28183C29.9734 4.9653 29.9734 2.83039 28.6568 1.51177L28.1336 0.988504C26.5722 -0.572911 23.96 -0.238021 22.8403 1.66456H22.8424Z"/><path d="M14.1583 35.3354L15.592 32.8949C16.1969 31.8631 17.3042 31.231 18.4993 31.231C19.6944 31.231 20.8016 31.8652 21.4065 32.8949L22.8403 35.3354C23.9579 37.238 26.5722 37.5729 28.1336 36.0115L28.6568 35.4882C29.9734 34.1717 29.9734 32.0368 28.6568 30.7182L22.9386 24.9999C22.3065 24.3678 21.4484 24.012 20.5547 24.012H16.446C15.5523 24.012 14.6941 24.3678 14.062 24.9999L8.34384 30.7182C7.02731 32.0347 7.02731 34.1696 8.34384 35.4882L8.8671 36.0115C10.4285 37.5729 13.0406 37.238 14.1604 35.3354H14.1583Z"/><path d="M35.3351 22.842L32.8946 21.4082C31.8627 20.8034 31.2306 19.6961 31.2306 18.501C31.2306 17.3059 31.8648 16.1986 32.8946 15.5938L35.3351 14.16C37.2377 13.0423 37.5726 10.4281 36.0111 8.86669L35.4879 8.34343C34.1714 7.0269 32.0365 7.0269 30.7178 8.34343L24.9996 14.0616C24.3675 14.6937 24.0117 15.5519 24.0117 16.4456V20.5543C24.0117 21.448 24.3675 22.3062 24.9996 22.9383L30.7178 28.6565C32.0344 29.973 34.1693 29.973 35.4879 28.6565L36.0111 28.1332C37.5726 26.5718 37.2377 23.9597 35.3351 22.8399V22.842Z"/><path d="M1.66455 14.1579L4.10505 15.5917C5.13692 16.1966 5.76901 17.3038 5.76901 18.4989C5.76901 19.694 5.13483 20.8013 4.10505 21.4061L1.66455 22.8399C-0.238024 23.9576 -0.572908 26.5718 0.988504 28.1332L1.51177 28.6565C2.82829 29.973 4.96319 29.973 6.28181 28.6565L12 22.9383C12.6321 22.3062 12.9879 21.448 12.9879 20.5543V16.4456C12.9879 15.5519 12.6321 14.6937 12 14.0616L6.28181 8.34343C4.96529 7.0269 2.83038 7.0269 1.51177 8.34343L0.988504 8.86669C-0.572908 10.4281 -0.238024 13.0402 1.66455 14.16V14.1579Z"/></svg></div></div></div>
 <div class="page">
  <div class="bg" aria-hidden="true"><canvas class="bgn" width="1424" height="1561"></canvas></div>
@@ -904,14 +905,14 @@ html.loading .ld{pointer-events:auto}
  requestAnimationFrame(()=>L.classList.add('on'));
  // progress in the corner, tied to time and to the real page load
  let ready=document.readyState==='complete';addEventListener('load',()=>ready=true);
- const t0=performance.now(),T=5500,pc=$('#ldpc');
+ const t0=performance.now(),T=5900,pc=$('#ldpc');
  const tick=n=>{let k=Math.min(1,Math.max(0,(n-t0)/T));if(!ready)k=Math.min(k,.92);const e=1-Math.pow(1-k,1.6);pc.textContent=String(Math.round(e*100)).padStart(3,'0')+'%';if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);
- // three lines of text, all with the same reveal: words come out of a blur one by one, hold, then blur away
  const t1=$('.ld-t1'),t2=$('.ld-t2'),t3=$('.ld-t3'),W=el=>[...el.querySelectorAll('.w')],ph={};
- const line=(el,t0,label)=>{W(el).forEach((w,k)=>at(t0+k*90,()=>w.classList.add('in')));at(t0,()=>ph.textContent=label);at(t0+1150,()=>el.classList.add('out'));};
- line(t1,200,'[ 01 ] Provision');
- line(t2,1550,'[ 02 ] Burn-in');
- line(t3,2900,'[ 03 ] Validate');
+ // same reveal as the rest of the site: words rise out of a line mask with a slight tilt, last word first; then they leave upward
+ const line=(el,t0)=>{const ws=W(el).reverse();ws.forEach((w,k)=>at(t0+k*45,()=>w.classList.add('in')));ws.forEach((w,k)=>at(t0+900+k*35,()=>w.classList.add('up')));};
+ line(t1,200);
+ line(t2,1700);
+ line(t3,3200);
  // a prismatic ribbon in Lilac colours, like light through glass: across its width the colour runs
  // violet, periwinkle, ice blue, white, lilac, peach, violet; the ribbon folds, waves and drifts through the colours
  const startRibbons=()=>{const cv=$('#ldrib'),cx=cv.getContext('2d');const S=.5;let Wd,Hd;
@@ -948,11 +949,11 @@ html.loading .ld{pointer-events:auto}
  // 4. the Lilac mark: its four petals fly in and lock together
  const P=[...L.querySelectorAll('.ld-mk path')],dir=[[0,-1],[0,1],[1,0],[-1,0]];
  P.forEach((p,k)=>{const [x,y]=dir[k];p.style.transform=`translate(${x*14}px,${y*14}px) rotate(${(k%2?1:-1)*35}deg) scale(.6)`;p.style.filter='blur(3px)';});
- at(4150,()=>{$('.ld-mk').classList.add('on');P.forEach(p=>{p.style.transform='';p.style.filter='';});ph.textContent='[ 04 ] In service';});
- at(4650,()=>$('.ld-mk').classList.add('tint'));
+ at(4700,()=>{$('.ld-mk').classList.add('on');P.forEach(p=>{p.style.transform='';p.style.filter='';});ph.textContent='[ 04 ] In service';});
+ at(5150,()=>$('.ld-mk').classList.add('tint'));
  // 4. the dark panel splits along the page grid and lifts, column by column
  const out=()=>{if(!ready){setTimeout(out,100);return;}L.classList.add('out');document.documentElement.classList.remove('loading');setTimeout(go,300);setTimeout(()=>L.style.display='none',1400);};
- at(5700,out);
+ at(6100,out);
 })();
 
 
