@@ -31,6 +31,7 @@ css.textContent=`
 .r2r-st>p{font-size:24px!important;line-height:1.4!important;letter-spacing:-.03em!important}
 .r2r-band{position:absolute;left:0;top:0;width:438px;height:738px;opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity .4s ease var(--bd,0s),transform .8s cubic-bezier(.22,.8,.2,1) var(--bd,0s);pointer-events:none}
 .r2r-band.on{opacity:1;transform:none}
+.r2r-band:not(.on){transition:opacity .25s ease,transform .6s cubic-bezier(.4,0,.6,1)}
 .r2r-path{position:absolute;left:0;top:0;width:438px;height:738px;pointer-events:none;overflow:visible}
 .r2r-path .trk{stroke-dasharray:.22 .78;stroke-dashoffset:.22;opacity:0}
 .r2r-path.run .trk{animation:r2rRun 1.1s cubic-bezier(.4,.1,.2,1) both}
@@ -113,8 +114,8 @@ if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)
  trk.innerHTML='<defs><linearGradient id="r2rg" gradientUnits="userSpaceOnUse" x1="0" y1="526" x2="438" y2="273"><stop offset="0" stop-color="#8b7bf2" stop-opacity="0"/><stop offset=".5" stop-color="#6b56eb"/><stop offset="1" stop-color="#8b7bf2" stop-opacity="0"/></linearGradient></defs>'
   +'<path class="trk" pathLength="1" d="M-20 537.5L458 261.5" stroke="url(#r2rg)" stroke-width="2" stroke-linecap="round" fill="none"/>';
  stage.children[0].after(trk);
- const ills=SRC.map(src=>CUT.slice(0,-1).map((y,b)=>{const im=document.createElement('img');im.className='r2r-band';im.alt='';im.src=src;im.width=438;im.height=738;
-   im.style.clipPath=`inset(${y}px 0 ${738-CUT[b+1]}px 0)`;stage.appendChild(im);return im;}));
+ // one picture per step, moved as a whole so the card, its connector and the server never come apart
+ const ills=SRC.map(src=>{const im=document.createElement('img');im.className='r2r-band';im.alt='';im.src=src;im.width=438;im.height=738;stage.appendChild(im);return [im];});
  // Book a demo under the last statement: the page's dark button with its own label
  const cta=sec.querySelector('.r2r-cta');const src=q('607:15907')&&q('607:15907').querySelector('[data-name="label-roll"]');
  if(cta&&src){const b=src.parentElement.cloneNode(true);b.querySelectorAll('[data-name="label-roll"] p').forEach(p=>p.textContent='Book a demo');b.style.alignSelf='flex-start';cta.replaceWith(b);}
@@ -128,8 +129,8 @@ if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)
   ills.forEach((bands,i)=>bands.forEach((e,b)=>{
    if(i===k){ // arrive from the previous spot on the track, without animating the jump there
     e.style.transition='none';e.classList.remove('on');e.style.setProperty('--x',(first?0:-dir*DX)+'px');e.style.setProperty('--y',(first?12:-dir*DY)+'px');
-    void e.offsetWidth;e.style.transition='';e.style.setProperty('--bd',(first?0:.22+b*.07)+'s');e.classList.add('on');}
-   else if(i===prev){e.style.setProperty('--x',dir*DX+'px');e.style.setProperty('--y',dir*DY+'px');e.style.setProperty('--bd',(b*.05)+'s');e.classList.remove('on');}
+    void e.offsetWidth;e.style.transition='';e.style.setProperty('--bd',(first?0:.3)+'s');e.classList.add('on');}
+   else if(i===prev){e.style.setProperty('--x',dir*DX+'px');e.style.setProperty('--y',dir*DY+'px');e.style.setProperty('--bd','0s');e.classList.remove('on');}
    else e.classList.remove('on');}));
   if(!first&&!reduce){trk.classList.remove('run','back');void trk.getBoundingClientRect();trk.classList.add('run');if(dir<0)trk.classList.add('back');}
   first=false;sts.forEach((e,i)=>e.classList.toggle('on',i===k));};
