@@ -152,6 +152,16 @@ if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http:
    e.setAttribute('stroke','#fff');e.setAttribute('stroke-opacity',Math.pow(1-k/12,1.6).toFixed(3));e.style.animationDuration=t;e.style.animationDelay=del;g.appendChild(e);}});
  svg.appendChild(g);});
 
+// ---------- footer mark: pixels fill the logo in four hard steps (Figma storyboard C. Pixels) ----------
+(()=>{const px=q('I1117:3754;1117:3309'),lg=q('I1117:3754;1117:3317');if(!px||!lg)return;const pi=px.querySelector('img'),li=lg.querySelector('img');
+ const A='assets/',F=[[null,'7af36005b653d64d'],['8947af71f8665a30','f1b7cf61949a9ee2'],['a1a0d833b7c46177','fff42ad56f52e44e'],['2e3f956d9fba5f81','fff42ad56f52e44e'],['dc0ea041b27cd591','72dc264414678921']];
+ F.flat().filter(Boolean).forEach(n=>{const i=new Image();i.src=A+n+'.svg';});
+ const show=k=>{const [p,l]=F[k];pi.style.visibility=p?'':'hidden';if(p)pi.src=A+p+'.svg';li.src=A+l+'.svg';};
+ if(reduce){show(4);return;}
+ let t=[];const play=()=>{t.forEach(clearTimeout);t=F.map((_,k)=>setTimeout(()=>show(k),k*250));};
+ show(0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect();}},{threshold:.5});io.observe(px);
+ q('I1117:3754;1117:3307').addEventListener('mouseenter',play);})();
+
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
 cards.forEach((c,i)=>{c.classList.add('pcard');c.style.setProperty('--d',(i*.12)+'s');});
