@@ -185,9 +185,10 @@ if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http:
  F.flat().filter(Boolean).forEach(n=>{const i=new Image();i.src=A+n+'.svg';});
  const show=k=>{const [p,l]=F[k];pi.style.visibility=p?'':'hidden';if(p)pi.src=A+p+'.svg';li.src=A+l+'.svg';};
  if(reduce){show(4);return;}
- let t=[];const play=()=>{t.forEach(clearTimeout);t=F.map((_,k)=>setTimeout(()=>show(k),k*250));};
- show(0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect();}},{threshold:.5});io.observe(px);
- q('I1117:3754;1117:3307').addEventListener('mouseenter',play);})();
+ // loops while the footer is on screen: fill up in four steps, hold, drain back down, rest, again
+ const SEQ=[0,1,2,3,4,4,4,4,4,4,4,4,3,2,1,0,0,0,0];let i=0,timer=null;
+ const tick=()=>{show(SEQ[i]);i=(i+1)%SEQ.length;timer=setTimeout(tick,250);};
+ show(0);new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!timer)tick();}else{clearTimeout(timer);timer=null;}},{threshold:.5}).observe(px);})();
 
 // ---------- proof card: the cubes behind the report drift at their own depth (scroll + cursor parallax, slow float) ----------
 (()=>{if(reduce)return;const card=q('1356:7612');if(!card)return;
@@ -341,7 +342,8 @@ io.observe(row);
 .tl-body:hover{color:#6b56eb!important}
 .tl-legal:hover{color:#0b0b0d!important}
 .tl-arrow p{transition:color .2s ease}.tl-arrow .gl{display:block;width:100%;height:100%;background:#fff;transition:background-color .2s}
-.tl-arrow:hover p{color:#8b7bf2!important}.tl-arrow:hover .gl{background:#8b7bf2}`;document.head.appendChild(css);
+.tl-arrow:hover p{color:#8b7bf2!important}
+.rb.tlr .roll{height:1.5em;line-height:1.5em}.rb.tlr .roll i{text-shadow:0 1.5em 0 currentColor}.rb.tlr:hover .roll i{transform:translateY(-1.5em)}.tl-arrow:hover .gl{background:#8b7bf2}`;document.head.appendChild(css);
  // swap an icon <img> for a mask so its colour can follow the state
  const maskIcon=img=>{const sp=document.createElement('span');sp.className='gl';const u=`url(${img.getAttribute('src')})`;
   sp.style.cssText=`-webkit-mask:${u} center/contain no-repeat;mask:${u} center/contain no-repeat`;img.replaceWith(sp);return sp;};
@@ -382,6 +384,12 @@ io.observe(row);
  ['3260','3261','3262','3263','3267','3268','3269','3293','3302','3303','3305','3306'].forEach(n=>{const e=q('I1117:3754;1117:'+n);if(e)e.classList.add('tl-body');});
  ['3325','3326','3327'].forEach(n=>{const e=q('I1117:3754;1117:'+n);if(e)e.classList.add('tl-legal');});
  const tl=q('1120:1303');if(tl){tl.classList.add('tl-arrow');const im=tl.querySelector('img');if(im)maskIcon(im);}
+ // same letter roll as the buttons and the menu
+ const rollIn=(p,host)=>{const txt=p.textContent;if(!txt.trim())return;const r=document.createElement('span');r.className='roll';r.setAttribute('aria-label',txt);
+  r.innerHTML=[...txt].map((ch,i)=>`<i aria-hidden="true" style="--i:${i}">${ch===' '?'&nbsp;':ch.replace('&','&amp;').replace('<','&lt;')}</i>`).join('');
+  p.textContent='';p.appendChild(r);host.classList.add('rb','tlr');};
+ document.querySelectorAll('.tl-body,.tl-legal').forEach(p=>rollIn(p,p));
+ if(tl){const p=tl.querySelector('p');if(p)rollIn(p,tl);}
 })();
 
 // ---------- build vs buy: the same trip, from racked servers to the first cluster, run side by side ----------
@@ -403,11 +411,15 @@ io.observe(row);
  const pop=id=>{const e=q(id);if(e)e.animate([{transform:'none'},{transform:'translateY(-3px) scale(1.04)',offset:.4},{transform:'none'}],{duration:600,easing:'cubic-bezier(.3,.7,.3,1)'});};
  const glow=(id,c,ms=900)=>{const e=q(id);if(e)e.animate([{filter:'none'},{filter:`drop-shadow(0 0 10px ${c})`,offset:.4},{filter:'none'}],{duration:ms,easing:'ease-out'});};
  // in-house: servers racked > write intake > write provisioning > write testing > rework (orange) > back to testing > rework > first cluster
- const P=[[413,273.5],[327,324.5],[239,274.5],[412,174.5],[325,125.5],[412,174.5],[325,125.5],[152,223.5]];
+ // the road pieces exactly as drawn (corner to corner of each road image), in travel order
+ const A=[[414.06,273.18],[328.05,322.84]],B=[[329.67,325.73],[243.07,275.73]],C=[[243.07,273.04],[414.06,174.32]],
+  D=[[417.65,175.91],[331.05,125.91]],E=[D[1],D[0]],F=[[326.12,124.99],[154.08,224.32]];
+ const ROADS=[A,B,C,D,E,D,F];const P=ROADS.flat();
  const stops=[['1102:1229','1102:1242'],['1102:1226','1102:1244'],['1102:1223','1102:1246'],['1102:1220','1102:1235'],['1102:1217','1102:1232'],['1102:1220','1102:1235'],['1102:1217','1102:1232'],['1102:1249','1102:1237']];
- const tb=track(L,q('1102:1216'),P,'#8b8b93',2.5);
+ const tb=track(L,q('1102:1216'),P,'#8b8b93',2);
+ const stopL=k=>k===0?0:tb.at[2*k-1];const NS_=ROADS.length+1;
  // on Lilac: servers racked > BMC node > the Lilac block > first cluster, on one straight road
- const Q=[[209,169],[296,219],[382,269],[469,319]];
+ const Q=[[209.44,169],[296.04,219],[382.65,269],[469.25,319]];
  const tl=track(R,q('1102:1260'),Q,'#d8d1ff',2.5);
  const CYCLE=9000;let t0=null,lastB=-1,lastL=-1,run=false,prevT=0;
  // in-house timing: 0.95s per hop, 0.35s rest at every stop
@@ -415,13 +427,13 @@ io.observe(row);
  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
  const frame=now=>{if(!run)return;if(t0===null)t0=now;const t=(now-t0)%CYCLE;
   // left
-  let k=Math.min(P.length-1,Math.floor(t/(HOP+REST)));const u=t-bAt(k);let l;
-  if(k>=P.length-1){l=tb.len;}else if(u<REST){l=tb.at[k];}else{l=tb.at[k]+(tb.at[k+1]-tb.at[k])*ease((u-REST)/HOP);}
-  const endB=bAt(P.length-1);const opB=t>endB+1200?Math.max(0,1-(t-endB-1200)/400):1;
+  let k=Math.min(NS_-1,Math.floor(t/(HOP+REST)));const u=t-bAt(k);let l;
+  if(k>=NS_-1){l=stopL(NS_-1);}else if(u<REST){l=stopL(k);}else{l=stopL(k)+(stopL(k+1)-stopL(k))*ease((u-REST)/HOP);}
+  const endB=bAt(NS_-1);const opB=t>endB+1200?Math.max(0,1-(t-endB-1200)/400):1;
   tb.show(l,70,opB);
   if(t<prevT){lastB=-1;lastL=-1;}prevT=t;
   if(k!==lastB){lastB=k;const [b,p]=stops[k];bump(b);pop(p);
-   if(b==='1102:1217')glow(b,'#e8622a');if(k===P.length-1){pop('1102:1239');glow('1102:1240','#e8622a',1200);}}
+   if(b==='1102:1217')glow(b,'#e8622a');if(k===NS_-1){pop('1102:1239');glow('1102:1240','#e8622a',1200);}}
   // right: 1.4s straight through
   const RUN=1400,RS=350;let lr;if(t<RS)lr=0;else if(t<RS+RUN)lr=tl.len*ease((t-RS)/RUN);else lr=tl.len;
   const opL=t>RS+RUN+900?Math.max(0,1-(t-RS-RUN-900)/400):1;tl.show(lr,90,opL);
