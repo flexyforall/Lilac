@@ -19,6 +19,12 @@ css.textContent=`
 .rb:hover .roll i,.rb:focus-visible .roll i{transform:translateY(-1.4em)}
 .rb [data-name="arrows"]{transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .rb:hover [data-name="arrows"],.rb:focus-visible [data-name="arrows"]{transform:translate(20px,-20px)}
+/* text reveal (from Concept 2): words rise from below, last word first */
+.wd{display:inline-block;white-space:pre;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wd>span{display:inline-block}
+.rvg .wd>span{transform:translate(.3em,118%) rotate(7deg);transform-origin:0 100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.rvg .rfade{opacity:0;transform:translateY(12px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rvg.in .wd>span{transform:none}.rvg.in .rfade{opacity:1;transform:none}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -70,6 +76,26 @@ const roll=(node,host)=>{const txt=node.textContent;if(!txt.trim())return;const 
 document.querySelectorAll('#header .nl,#header .hb').forEach(el=>{const t=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)roll(t,el);});
 document.querySelectorAll('[data-name="label-roll"]').forEach(lr=>{const ps=lr.querySelectorAll('p');if(ps.length<2)return;ps[1].style.display='none';
  const t=ps[0].firstChild;if(t&&t.nodeType===3)roll(t,lr.parentElement);lr.parentElement.style.cursor='pointer';});
+
+// ---------- text reveal: split headings and copy into words; each block sweeps in when it comes into view ----------
+(()=>{if(reduce)return;
+ const groups=[['607:15907',true],['607:16039'],['607:16134'],['607:16867'],['750:9877'],['1380:17010'],['1380:17162'],['686:9781'],['1356:7344'],['607:15853'],['I1117:3754;1117:3255']];
+ const split=node=>{[...node.childNodes].forEach(c=>{if(c.nodeType===3){if(!c.textContent.trim())return;const f=document.createDocumentFragment();
+   c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}
+    const o=document.createElement('span');o.className='wd';const k=document.createElement('span');k.textContent=w;o.appendChild(k);f.appendChild(o);});c.replaceWith(f);}
+  else if(c.nodeType===1&&!c.classList.contains('rb')&&!c.classList.contains('roll')&&c.tagName!=='IMG')split(c);});};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.25});
+ groups.forEach(([id,hero])=>{const g=q(id);if(!g)return;
+  // buttons and other non-text pieces fade up after the words
+  const fades=[...g.querySelectorAll('.rb,[data-name="announcement"],[data-name="legend"]')];fades.forEach(f=>f.classList.add('rfade'));
+  [...g.querySelectorAll('p')].filter(p=>!p.closest('.rfade')).forEach(split);
+  g.classList.add('rvg');
+  const w=[...g.querySelectorAll('.wd>span')].reverse();const base=hero?.1:0;
+  w.forEach((k,i)=>k.style.transitionDelay=(base+i*.028).toFixed(3)+'s');
+  fades.forEach(f=>f.style.setProperty('--d',(base+Math.min(w.length,30)*.028).toFixed(2)+'s'));
+  if(hero){const prev=window.__c1Go;window.__c1Go=()=>{g.classList.add('in');prev&&prev();};if(!document.documentElement.classList.contains('loading'))setTimeout(()=>g.classList.add('in'),50);}
+  else io.observe(g);});
+})();
 
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
