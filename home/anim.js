@@ -11,6 +11,8 @@ css.textContent=`
 .held-bar.on{opacity:1;transform:none}
 .held-bar i{position:absolute;left:8.5px;width:12px;height:2px;border-radius:1px;background:rgba(255,255,255,.65)}
 .held-bar i:nth-child(1){top:14px}.held-bar i:nth-child(2){top:21px}.held-bar i:nth-child(3){top:28px}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}45%{opacity:.15;transform:scale(.6)}60%{opacity:1;transform:scale(1.35)}}
+.twk{animation:twinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite;transform-origin:center}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -51,6 +53,10 @@ document.head.appendChild(css);
  if(dots.length===9){let cur=4;dots.forEach(d=>d.style.transition='background-color .2s steps(2)');
   setInterval(()=>{let n;do{n=Math.floor(Math.random()*9);}while(n===cur);dots[cur].style.backgroundColor='#0000000f';dots[n].style.backgroundColor='#6b56eb';cur=n;},950);}
 })();
+
+// ---------- sparkles near the illustrations twinkle ----------
+if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)return;[...g.children].forEach((d,k)=>{const e=d.firstElementChild&&d.firstElementChild.dataset.name==='dot'?d.firstElementChild:d;
+ e.classList.add('twk');e.style.setProperty('--tw',(1.8+Math.random()*1.6).toFixed(2)+'s');e.style.setProperty('--td',(-Math.random()*3).toFixed(2)+'s');});});
 
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
