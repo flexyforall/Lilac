@@ -187,7 +187,7 @@ if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http:
  const tick=n=>{requestAnimationFrame(tick);if(!vis)return;const r=card.getBoundingClientRect();const d=(r.top+r.height/2-innerHeight/2);
   tx+=(mx-tx)*.06;ty+=(my-ty)*.06;const t=(n-t0)/1000;
   L.forEach(([b,k,amp,ph])=>{const fx=Math.sin(t*.6+ph)*amp*.5,fy=Math.sin(t*.8+ph)*amp;
-   const x=tx*k*-160+fx,y=d*k*-.35+ty*k*-120+fy;b.forEach(e=>e.style.translate=`${x.toFixed(2)}px ${y.toFixed(2)}px`);});};
+   const x=tx*k*-160+fx,y=d*k*-.35+ty*k*-120+fy;b.forEach(e=>e.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`);});};
  requestAnimationFrame(tick);})();
 
 // ---------- path cards ----------
