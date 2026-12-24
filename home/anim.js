@@ -4,6 +4,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const q=id=>document.querySelector(`[data-node-id="${id}"]`);
 const css=document.createElement('style');
 css.textContent=`
+@keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(255,122,69,.7)}100%{box-shadow:0 0 0 6px rgba(255,122,69,0)}}
+.agent-dot{border-radius:50%;background:#ff9e6b;animation:lpulse 1.1s ease-out infinite}
+.agent-dot img{opacity:0}
+.held-bar{position:absolute;top:72px;width:29px;height:102px;border-radius:2px;background:linear-gradient(#ffb48a,#e2602a);box-shadow:0 0 26px rgba(255,122,69,.55),inset 0 0 0 1px rgba(255,255,255,.4);opacity:0;transform:scaleY(.96);transition:opacity .35s,transform .35s}
+.held-bar.on{opacity:1;transform:none}
+.held-bar i{position:absolute;left:8.5px;width:12px;height:2px;border-radius:1px;background:rgba(255,255,255,.65)}
+.held-bar i:nth-child(1){top:14px}.held-bar i:nth-child(2){top:21px}.held-bar i:nth-child(3){top:28px}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -70,11 +77,28 @@ const setMark=(i,st)=>{const m=marks[i];
  const n=TM[st].cloneNode(true);n.dataset.st=st;n.classList.add('swapin');
  if(st==='pass'){n.style.left=(192+OFF[i]-9.93)+'px';}else{n.style.left=`calc(50% + ${OFF[i]}px)`;}
  if(m)m.replaceWith(n);else ill1.appendChild(n);marks[i]=n;};
-const setN=n=>{OFF.forEach((_,i)=>{const st=i<n?'pass':i===n?'test':'idle';setBar(i,st);setMark(i,st);});
+// held: the 4th server fails burn-in, the agent holds it and the others go on
+let held=false;
+const hb=document.createElement('div');hb.className='held-bar';hb.innerHTML='<i></i><i></i><i></i>';hb.style.left=(192+OFF[3]-14.5)+'px';
+q('1102:742').appendChild(hb);
+const setBar2=(i,st)=>{setBar(i,st==='held'?'pass':st);if(i===3)hb.classList.toggle('on',st==='held');};
+const heldDot=sdot.cloneNode(true);heldDot.style.visibility='hidden';heldDot.style.left=`calc(50% + ${OFF[3]}px)`;sdot.parentNode.appendChild(heldDot);
+const bdot=q('1102:798');
+const setBadge=(txt,alert)=>{bl.textContent=txt;bdot.classList.toggle('agent-dot',!!alert);};
+const setN=n=>{OFF.forEach((_,i)=>{let st=i<n?'pass':i===n?'test':'idle';if(held&&i===3&&n>3)st='held';setBar2(i,st);setMark(i,st==='held'?'test':st);});
+ heldDot.style.visibility=held&&n>3?'':'hidden';
  const show=n<7;[sdot,warm].forEach(e=>{e.style.visibility=show?'':'hidden';if(show)e.style.left=`calc(50% + ${OFF[n]}px)`;});
  spark.forEach((e,k)=>{e.style.visibility=show?'':'hidden';if(show)e.style.left=(sparkX[k]+OFF[n])+'px';});
- bl.textContent=n<7?`Burn-in test ${n+1} / 7`:'All 7 passed';};
-let n1=3,t1;const play1=()=>{t1=setInterval(()=>{n1=(n1+1)%8;setN(n1);},1300);},stop1=()=>{clearInterval(t1);n1=3;setN(3);};
+ if(n<7)setBadge(`Burn-in test ${n+1} / 7`);else setBadge(held?'6 passed, 1 held':'All 7 passed');};
+let n1=3,t1=[];const at1=(ms,f)=>t1.push(setTimeout(f,ms));
+const cycle1=()=>{held=false;setN(0);let t=1300;
+ [1,2,3].forEach(n=>{at1(t,()=>setN(n));t+=1300;});
+ // the 4th tower turns orange: the agent holds that server and says so
+ at1(t-650,()=>{held=true;setBar2(3,'held');setBadge('Agent: 1 server held, burn-in continues',true);});
+ t+=1900;
+ [4,5,6,7].forEach(n=>{at1(t,()=>setN(n));t+=1300;});
+ at1(t+600,cycle1);};
+const play1=()=>{cycle1();},stop1=()=>{t1.forEach(clearTimeout);t1=[];held=false;setN(3);setBadge('Burn-in test 4 / 7');};
 
 // 2. Enterprises: the pool serves each way of running GPUs in turn
 const chips=['1102:841','1102:860','1102:876','1102:897'].map(q);
