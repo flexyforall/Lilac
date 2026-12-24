@@ -1,0 +1,128 @@
+// Lilac home: motion from Concept 2, applied to the final Figma layout.
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const q=id=>document.querySelector(`[data-node-id="${id}"]`);
+const css=document.createElement('style');
+css.textContent=`
+@keyframes lrot{to{transform:rotate(360deg)}}
+@keyframes lbeat{50%{transform:scale(1.25)}}
+@keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
+.pcard{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.pcard.ready:hover{z-index:2}
+.js-rv .pcard{opacity:0;transform:translateX(120px);filter:blur(6px);transition:opacity .9s ease var(--d),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d),filter .9s ease var(--d)}
+.js-rv.in .pcard{opacity:1;transform:none;filter:none}
+.js-rv.in .pcard.ready{transform:translate(var(--mx,0px),var(--my,0px)) scale(var(--sc,1));transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.swapin{animation:lfade .4s ease}
+@keyframes lfade{from{opacity:0}}
+.spin-o{animation:lrot 9s linear infinite}
+.spin-l{animation:lrot 4s linear infinite}
+.chipfx,.chipfx>*{transition:background .4s,border-color .4s,box-shadow .4s,color .4s,filter .4s}
+.ldp{position:absolute;top:113px;width:4px;height:4px;border-radius:50%;background:#ff9e6b;box-shadow:0 0 10px #ff7a45;animation:lflow 1.6s linear infinite}
+.wait-dot{background:#ff9e6b;border-radius:50%;box-shadow:0 0 6px #ff7a45;animation:lbeat 1s infinite}
+.wait-dot img{opacity:0}
+`;
+document.head.appendChild(css);
+
+// ---------- logo grid: logos swap in their boxes, one by one, sometimes two together ----------
+(()=>{const cells=[...document.querySelectorAll('[data-name="logo-grid"] [data-name="logo-item"]')].filter(c=>c.querySelector('img'));
+ const L={};cells.forEach(c=>{const w=c.firstElementChild,img=w.querySelector('img');const k=img.getAttribute('src');c.dataset.k=k;w.classList.add('lg');
+  L[k]=`<div class="lg relative" style="width:${w.offsetWidth}px;height:${w.offsetHeight}px"><img alt="" class="${img.className}" src="${k}"></div>`;});
+ if(reduce)return;
+ const swap=c=>{const cur=c.querySelector('.lg:not(.out)');const used=cells.map(x=>x.dataset.k);
+  let pick=Object.keys(L).filter(k=>!used.includes(k));
+  if(!pick.length){const cnt=k=>used.filter(u=>u===k).length;const m=Math.min(...Object.keys(L).filter(k=>k!==c.dataset.k).map(cnt));pick=Object.keys(L).filter(k=>k!==c.dataset.k&&cnt(k)===m);}
+  const k=pick[Math.floor(Math.random()*pick.length)];c.dataset.k=k;
+  const t=document.createElement('template');t.innerHTML=L[k];const nx=t.content.firstElementChild;nx.classList.add('pre');c.appendChild(nx);
+  if(cur){cur.classList.add('out');setTimeout(()=>cur.remove(),850);}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>nx.classList.remove('pre')));};
+ const tick=()=>{const n=Math.random()<.35?2:1;[...cells].sort(()=>Math.random()-.5).slice(0,n).forEach((c,i)=>setTimeout(()=>swap(c),i*90));setTimeout(tick,850+Math.random()*450);};
+ setTimeout(tick,3500);
+ // the violet square hops around its 3x3 box
+ const dots=[...document.querySelectorAll('[data-name="logo-grid"] [data-name="cell"]')];
+ if(dots.length===9){let cur=4;dots.forEach(d=>d.style.transition='background-color .2s steps(2)');
+  setInterval(()=>{let n;do{n=Math.floor(Math.random()*9);}while(n===cur);dots[cur].style.backgroundColor='#0000000f';dots[n].style.backgroundColor='#6b56eb';cur=n;},950);}
+})();
+
+// ---------- path cards ----------
+const cards=['1102:735','1102:818','1102:929'].map(q);
+cards.forEach((c,i)=>{c.classList.add('pcard');c.style.setProperty('--d',(i*.12)+'s');});
+const row=q('1102:734');
+
+// 1. Neoclouds: GPUs pass burn-in one by one
+const OFF=[-132.23,-88.15,-44.07,0,44.08,88.15,132.23];
+const barIds=['1102:777','1102:770','1102:763','1102:790','1102:757','1102:751','1102:745'];
+let bars=barIds.map(q);
+const TB={pass:bars[0].cloneNode(true),test:bars[3].cloneNode(true),idle:bars[6].cloneNode(true)};
+bars.forEach((b,i)=>b.dataset.st=i<3?'pass':i===3?'test':'idle');
+const mkIds=['1102:805','1102:808','1102:811',null,'1102:785','1102:786','1102:787'];
+let marks=mkIds.map(id=>id&&q(id));
+const TM={pass:marks[0].cloneNode(true),idle:marks[4].cloneNode(true)};
+marks.forEach((m,i)=>{if(m)m.dataset.st=i<3?'pass':'idle';});
+const sdot=q('1102:788'),warm=q('1102:789'),spark=[...q('1102:800').children],bl=q('1102:799');
+const sparkX=spark.map(e=>parseFloat(getComputedStyle(e).left));
+const ill1=q('1102:741');
+const setBar=(i,st)=>{if(bars[i].dataset.st===st)return;const n=TB[st].cloneNode(true);n.dataset.st=st;n.style.left=`calc(50% + ${OFF[i]}px)`;n.classList.add('swapin');bars[i].replaceWith(n);bars[i]=n;};
+const setMark=(i,st)=>{const m=marks[i];
+ if(st==='test'){if(m)m.style.visibility='hidden';return;}
+ if(m&&m.dataset.st===st){m.style.visibility='';return;}
+ const n=TM[st].cloneNode(true);n.dataset.st=st;n.classList.add('swapin');
+ if(st==='pass'){n.style.left=(192+OFF[i]-9.93)+'px';}else{n.style.left=`calc(50% + ${OFF[i]}px)`;}
+ if(m)m.replaceWith(n);else ill1.appendChild(n);marks[i]=n;};
+const setN=n=>{OFF.forEach((_,i)=>{const st=i<n?'pass':i===n?'test':'idle';setBar(i,st);setMark(i,st);});
+ const show=n<7;[sdot,warm].forEach(e=>{e.style.visibility=show?'':'hidden';if(show)e.style.left=`calc(50% + ${OFF[n]}px)`;});
+ spark.forEach((e,k)=>{e.style.visibility=show?'':'hidden';if(show)e.style.left=(sparkX[k]+OFF[n])+'px';});
+ bl.textContent=n<7?`Burn-in test ${n+1} / 7`:'All 7 passed';};
+let n1=3,t1;const play1=()=>{t1=setInterval(()=>{n1=(n1+1)%8;setN(n1);},1300);},stop1=()=>{clearInterval(t1);n1=3;setN(3);};
+
+// 2. Enterprises: the pool serves each way of running GPUs in turn
+const chips=['1102:841','1102:860','1102:876','1102:897'].map(q);
+chips.forEach(c=>c.classList.add('chipfx'));
+const setChip=(c,on,orig)=>{const bg=c.firstElementChild,p=c.querySelector('p'),img=c.querySelector('img');
+ if(on===orig){c.style.borderColor=c.style.boxShadow=bg.style.background=p.style.color=img.style.filter='';return;}
+ if(on){c.style.borderColor='#ffffff8c';c.style.boxShadow='0 0 16px #6b56eb73';bg.style.background='linear-gradient(#8b7bf2,#6b56eb)';p.style.color='#fff';img.style.filter='brightness(0) invert(1)';}
+ else{c.style.borderColor='#ffffff38';c.style.boxShadow='none';bg.style.background='#000';p.style.color='#d4d4da';img.style.filter='brightness(0) invert(.8)';}};
+const pool=['1102:828','1102:829','1102:830','1102:831','1102:832','1102:833','1102:834','1102:835','1102:836'].map(q);
+pool.forEach(x=>x.style.transition='background-color .3s');
+const setPool=on=>pool.forEach((x,i)=>x.style.backgroundColor=on.includes(i)?'#fff':'#ffffff80');
+const orbs=['1102:823','1102:837'].map(q),orb2=q('1102:838');
+const parts=[[q('1102:839'),'69.05px 69.05px'],[q('1102:840'),'-61.05px -61.05px']];
+parts.forEach(([e,o])=>e.style.transformOrigin=o);
+let c2=1,t2;
+const still2=()=>{chips.forEach((c,i)=>setChip(c,i===1,i===1));setPool([4]);};
+const play2=()=>{orbs.forEach(o=>o.classList.add('spin-o'));parts.forEach(([e])=>e.classList.add('spin-o'));
+ t2=setInterval(()=>{c2=(c2+1)%4;chips.forEach((c,i)=>setChip(c,i===c2,i===1));setPool([...Array(9).keys()].sort(()=>Math.random()-.5).slice(0,3));},1200);};
+const stop2=()=>{clearInterval(t2);c2=1;orbs.forEach(o=>o.classList.remove('spin-o'));parts.forEach(([e])=>e.classList.remove('spin-o'));still2();};
+
+// 3. Data centers: rack units light up, the branded cloud comes online, Launch is pressed
+const units=['1102:939','1102:943','1102:947','1102:951','1102:955','1102:959'].map(q);
+const TU={ok:units[0].innerHTML,warn:units[4].innerHTML,off:units[5].innerHTML};
+const setU=(i,st)=>{if(units[i].dataset.st!==st){units[i].innerHTML=TU[st];units[i].dataset.st=st;}};
+units.forEach((u,i)=>u.dataset.st=i<4?'ok':i===4?'warn':'off');
+const sts=[['1102:973','1102:974'],['1102:978','1102:979']].map(([d,t])=>[q(d),q(t)]);
+const setS=(k,ready)=>{const [d,t]=sts[k];d.classList.toggle('wait-dot',!ready);t.textContent=ready?'Ready':'Starting';t.style.color=ready?'':'#8e8e96';};
+const go=q('1102:980');go.style.transition='transform .2s';
+const ill3=q('1102:932');let dps=[];
+let t3=[],iv3;
+const still3=()=>{units.forEach((u,i)=>setU(i,i<4?'ok':i===4?'warn':'off'));setS(0,true);setS(1,true);};
+const runDC=()=>{units.forEach((u,i)=>setU(i,'off'));setS(0,false);setS(1,false);
+ units.forEach((u,i)=>t3.push(setTimeout(()=>setU(i,i===4?'warn':i===5?'off':'ok'),150+i*160)));
+ t3.push(setTimeout(()=>setS(0,true),1200));
+ t3.push(setTimeout(()=>setU(4,'ok'),1600));
+ t3.push(setTimeout(()=>setS(1,true),1800));
+ t3.push(setTimeout(()=>{go.style.transform='scale(.96)';setTimeout(()=>go.style.transform='',220);},2500));};
+const play3=()=>{dps=[0,-.8].map(d=>{const e=document.createElement('span');e.className='ldp';e.style.animationDelay=d+'s';ill3.appendChild(e);return e;});runDC();iv3=setInterval(runDC,3600);};
+const stop3=()=>{clearInterval(iv3);t3.forEach(clearTimeout);t3=[];dps.forEach(e=>e.remove());dps=[];still3();};
+
+if(reduce)return;
+const ctl=[[play1,stop1],[play2,stop2],[play3,stop3]];
+cards.forEach((c,i)=>{
+ c.addEventListener('mouseenter',()=>{ctl[i][0]();if(c.classList.contains('ready'))c.style.setProperty('--sc','1.03');});
+ c.addEventListener('mouseleave',()=>{ctl[i][1]();c.style.setProperty('--sc','1');c.style.setProperty('--mx','0px');c.style.setProperty('--my','0px');});
+ let raf=0;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{c.style.setProperty('--mx',(dx*.06).toFixed(1)+'px');c.style.setProperty('--my',(dy*.06).toFixed(1)+'px');});});
+ c.addEventListener('transitionend',e=>{if(e.target===c&&e.propertyName==='transform'&&row.classList.contains('in'))c.classList.add('ready');});});
+// cards slide in from the right when the row comes into view
+row.style.overflow='visible';row.classList.add('js-rv');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){row.classList.add('in');io.disconnect();}}),{threshold:.25});
+io.observe(row);
+})();
