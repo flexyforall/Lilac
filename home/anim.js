@@ -162,6 +162,23 @@ if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http:
  show(0);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){play();io.disconnect();}},{threshold:.5});io.observe(px);
  q('I1117:3754;1117:3307').addEventListener('mouseenter',play);})();
 
+// ---------- proof card: the cubes behind the report drift at their own depth (scroll + cursor parallax, slow float) ----------
+(()=>{if(reduce)return;const card=q('1356:7612');if(!card)return;
+ // groups use display:contents, so move the boxes inside them
+ const boxes=id=>{const out=[];const walk=e=>[...e.children].forEach(c=>getComputedStyle(c).display==='contents'?walk(c):out.push(c));const g=q(id);if(g)(getComputedStyle(g).display==='contents'?walk(g):out.push(g));return out;};
+ const L=[[boxes('1356:7630'),.16,7,0],[boxes('1356:7642'),.09,5,1.7],[boxes('1356:7710'),.22,9,3.1],[[q('1356:7653'),q('1356:7721')].filter(Boolean),-.04,0,0]];
+ L.forEach(([b])=>b.forEach(e=>e.style.willChange='transform'));
+ let mx=0,my=0,tx=0,ty=0,vis=false;
+ card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;});
+ card.addEventListener('mouseleave',()=>{mx=my=0;});
+ new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(card);
+ const t0=performance.now();
+ const tick=n=>{requestAnimationFrame(tick);if(!vis)return;const r=card.getBoundingClientRect();const d=(r.top+r.height/2-innerHeight/2);
+  tx+=(mx-tx)*.06;ty+=(my-ty)*.06;const t=(n-t0)/1000;
+  L.forEach(([b,k,amp,ph])=>{const fx=Math.sin(t*.6+ph)*amp*.5,fy=Math.sin(t*.8+ph)*amp;
+   const x=tx*k*-160+fx,y=d*k*-.35+ty*k*-120+fy;b.forEach(e=>e.style.translate=`${x.toFixed(2)}px ${y.toFixed(2)}px`);});};
+ requestAnimationFrame(tick);})();
+
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
 cards.forEach((c,i)=>{c.classList.add('pcard');c.style.setProperty('--d',(i*.12)+'s');});
