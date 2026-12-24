@@ -383,3 +383,53 @@ io.observe(row);
  ['3325','3326','3327'].forEach(n=>{const e=q('I1117:3754;1117:'+n);if(e)e.classList.add('tl-legal');});
  const tl=q('1120:1303');if(tl){tl.classList.add('tl-arrow');const im=tl.querySelector('img');if(im)maskIcon(im);}
 })();
+
+// ---------- build vs buy: the same trip, from racked servers to the first cluster, run side by side ----------
+// in-house the work crawls along the long road, stops at every hand-written step and loops back for rework;
+// on Lilac it runs straight through the block in one go and then waits
+(()=>{const q=id=>document.querySelector(`[data-node-id="${id}"]`);
+ const L=q('1102:1210'),R=q('1102:1257');if(!L||!R||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const NS='http://www.w3.org/2000/svg';
+ const track=(host,after,pts,col,w)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 654 400');
+  s.style.cssText='position:absolute;left:0;top:0;width:654px;height:400px;overflow:visible;pointer-events:none';
+  const d='M'+pts.map(p=>p.join(' ')).join('L');
+  s.innerHTML=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="0"/><circle r="3.5" fill="${col}" opacity="0"/>`;
+  after.after(s);const path=s.firstElementChild,dot=s.lastElementChild;const len=path.getTotalLength();
+  // cumulative length at each stop
+  const at=[0];for(let i=1;i<pts.length;i++)at.push(at[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  return {path,dot,len,at,show(l,tail,op){const a=Math.max(0,l-tail);path.style.strokeDasharray=`0 ${a} ${l-a} ${len+10}`;path.setAttribute('opacity',op);
+   const p=path.getPointAtLength(Math.min(l,len));dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.setAttribute('opacity',op);}};};
+ const bump=(id,lift=5)=>{const e=q(id);if(e)e.animate([{transform:'none'},{transform:`translateY(-${lift}px)`,offset:.35},{transform:'none'}],{duration:520,easing:'cubic-bezier(.3,.7,.3,1)'});};
+ const pop=id=>{const e=q(id);if(e)e.animate([{transform:'none'},{transform:'translateY(-3px) scale(1.04)',offset:.4},{transform:'none'}],{duration:600,easing:'cubic-bezier(.3,.7,.3,1)'});};
+ const glow=(id,c,ms=900)=>{const e=q(id);if(e)e.animate([{filter:'none'},{filter:`drop-shadow(0 0 10px ${c})`,offset:.4},{filter:'none'}],{duration:ms,easing:'ease-out'});};
+ // in-house: servers racked > write intake > write provisioning > write testing > rework (orange) > back to testing > rework > first cluster
+ const P=[[413,273.5],[327,324.5],[239,274.5],[412,174.5],[325,125.5],[412,174.5],[325,125.5],[152,223.5]];
+ const stops=[['1102:1229','1102:1242'],['1102:1226','1102:1244'],['1102:1223','1102:1246'],['1102:1220','1102:1235'],['1102:1217','1102:1232'],['1102:1220','1102:1235'],['1102:1217','1102:1232'],['1102:1249','1102:1237']];
+ const tb=track(L,q('1102:1216'),P,'#8b8b93',2.5);
+ // on Lilac: servers racked > BMC node > the Lilac block > first cluster, on one straight road
+ const Q=[[209,169],[296,219],[382,269],[469,319]];
+ const tl=track(R,q('1102:1260'),Q,'#d8d1ff',2.5);
+ const CYCLE=9000;let t0=null,lastB=-1,lastL=-1,run=false,prevT=0;
+ // in-house timing: 0.95s per hop, 0.35s rest at every stop
+ const HOP=950,REST=350;const bAt=i=>i*(HOP+REST);
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ const frame=now=>{if(!run)return;if(t0===null)t0=now;const t=(now-t0)%CYCLE;
+  // left
+  let k=Math.min(P.length-1,Math.floor(t/(HOP+REST)));const u=t-bAt(k);let l;
+  if(k>=P.length-1){l=tb.len;}else if(u<REST){l=tb.at[k];}else{l=tb.at[k]+(tb.at[k+1]-tb.at[k])*ease((u-REST)/HOP);}
+  const endB=bAt(P.length-1);const opB=t>endB+1200?Math.max(0,1-(t-endB-1200)/400):1;
+  tb.show(l,70,opB);
+  if(t<prevT){lastB=-1;lastL=-1;}prevT=t;
+  if(k!==lastB){lastB=k;const [b,p]=stops[k];bump(b);pop(p);
+   if(b==='1102:1217')glow(b,'#e8622a');if(k===P.length-1){pop('1102:1239');glow('1102:1240','#e8622a',1200);}}
+  // right: 1.4s straight through
+  const RUN=1400,RS=350;let lr;if(t<RS)lr=0;else if(t<RS+RUN)lr=tl.len*ease((t-RS)/RUN);else lr=tl.len;
+  const opL=t>RS+RUN+900?Math.max(0,1-(t-RS-RUN-900)/400):1;tl.show(lr,90,opL);
+  const seg=t<RS?0:t<RS+RUN?Math.min(3,Math.floor((lr+.01)/tl.len*3)):3;
+  if(seg!==lastL){lastL=seg;if(seg===0){bump('1102:1280',4);pop('1102:1269');}
+   if(seg===1){bump('1102:1282',4);pop('1102:1271');}
+   if(seg===2){glow('1102:1261','#8b7bf2',1100);glow('1102:1262','#8b7bf2',1100);pop('1102:1273');const lg=q('1102:1264');if(lg)lg.animate([{transform:'translate(-50%,-50%) rotate(0)'},{transform:'translate(-50%,-50%) rotate(90deg)'}],{duration:700,easing:'cubic-bezier(.5,0,.2,1)'});}
+   if(seg===3){bump('1102:1284',4);pop('1102:1275');pop('1102:1277');glow('1102:1277','#4caf6a',900);}}
+  requestAnimationFrame(frame);};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!run){run=true;t0=null;lastB=-1;lastL=-1;prevT=0;requestAnimationFrame(frame);}else if(!e.isIntersecting){run=false;}}),{threshold:.35}).observe(q('1102:1208'));
+})();
