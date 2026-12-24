@@ -1,0 +1,48 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="89.384" height="177.536" viewBox="0 0 89.384 177.536" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="group">
+<g id="line" filter="url(#filter0_di_0_1207)">
+<use xlink:href="#stroke0_0_1207" fill="url(#paint0_linear_0_1207)"/>
+<mask id="stroke1_0_1207" fill="white">
+<use xlink:href="#stroke0_0_1207"/>
+</mask>
+<path d="M33.2 147.536H56.184C57.3041 147.536 57.8641 147.536 58.2919 147.318C58.6683 147.126 58.9742 146.82 59.166 146.444C59.384 146.016 59.384 145.456 59.384 144.336V33.2C59.384 32.0799 59.384 31.5198 59.166 31.092C58.9742 30.7157 58.6683 30.4097 58.2919 30.218C57.8641 30 57.3041 30 56.184 30H33.2C32.0799 30 31.5198 30 31.092 30.218C30.7157 30.4097 30.4097 30.7157 30.218 31.092C30 31.5198 30 32.0799 30 33.2V144.336C30 145.456 30 146.016 30.218 146.444C30.4097 146.82 30.7157 147.126 31.092 147.318C31.5198 147.536 32.0799 147.536 33.2 147.536Z" stroke-width="2" stroke="url(#paint1_linear_0_1207)" mask="url(#stroke1_0_1207)"/>
+</g>
+<g id="_1803448772880">
+<path id="line_2" d="M39.6914 44.7058H49.6914" stroke-width="1.5" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="line_3" d="M39.6914 49.7058H49.6914" stroke-width="1.5" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="line_4" d="M39.6914 54.7058H49.6914" stroke-width="1.5" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+</g>
+<path id="line_5" d="M22.6523 103.46H66.7283" stroke-width="1.5" stroke-miterlimit="22.9256" stroke-linecap="round" stroke="url(#paint2_linear_0_1207)"/>
+</g>
+<defs>
+<filter id="filter0_di_0_1207" x="0" y="0" width="89.384" height="177.536" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="15"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.419608 0 0 0 0 0.337255 0 0 0 0 0.921569 0 0 0 0.6 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1207"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1207" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_0_1207"/>
+</filter>
+<linearGradient id="paint0_linear_0_1207" x1="44.692" y1="30" x2="44.692" y2="147.536" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9E8FF5"/>
+<stop offset="1" stop-color="#5A45D6"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1207" x1="44.692" y1="30" x2="44.692" y2="147.536" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="white" stop-opacity="0.18"/>
+<stop offset="1" stop-color="white" stop-opacity="0.3"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_1207" x1="22.6523" y1="103.96" x2="66.7283" y2="103.96" gradientUnits="userSpaceOnUse">
+<stop offset="0.2" stop-color="#FF9E6B"/>
+<stop offset="0.721972" stop-color="white"/>
+<stop offset="1" stop-color="#FF9E6B"/>
+</linearGradient>
+<path id="stroke0_0_1207" d="M30 33.2C30 32.0799 30 31.5198 30.218 31.092C30.4097 30.7157 30.7157 30.4097 31.092 30.218C31.5198 30 32.0799 30 33.2 30H56.184C57.3041 30 57.8641 30 58.2919 30.218C58.6683 30.4097 58.9742 30.7157 59.166 31.092C59.384 31.5198 59.384 32.0799 59.384 33.2V144.336C59.384 145.456 59.384 146.016 59.166 146.444C58.9742 146.82 58.6683 147.126 58.2919 147.318C57.8641 147.536 57.3041 147.536 56.184 147.536H33.2C32.0799 147.536 31.5198 147.536 31.092 147.318C30.7157 147.126 30.4097 146.82 30.218 146.444C30 146.016 30 145.456 30 144.336V33.2Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

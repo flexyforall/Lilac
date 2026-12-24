@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="63.084" height="20" viewBox="0 0 63.084 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="unit-5">
+<g id="slot">
+<use xlink:href="#stroke0_0_1348" fill="white" fill-opacity="0.045"/>
+<mask id="stroke1_0_1348" fill="white">
+<use xlink:href="#stroke0_0_1348"/>
+</mask>
+<path d="M3.2 18H59.884C61.0041 18 61.5641 18 61.992 17.782C62.3683 17.5903 62.6743 17.2843 62.866 16.908C63.084 16.4802 63.084 15.9201 63.084 14.8V5.2C63.084 4.07989 63.084 3.51984 62.866 3.09202C62.6743 2.71569 62.3683 2.40973 61.992 2.21799C61.5641 2 61.0041 2 59.884 2H3.2C2.0799 2 1.51984 2 1.09202 2.21799C0.715695 2.40973 0.409734 2.71569 0.217987 3.09202C0 3.51984 0 4.07989 0 5.2V14.8C0 15.9201 0 16.4802 0.217987 16.908C0.409734 17.2843 0.715695 17.5903 1.09202 17.782C1.51984 18 2.0799 18 3.2 18Z" stroke-width="2" stroke="white" stroke-opacity="0.06" mask="url(#stroke1_0_1348)"/>
+</g>
+<g id="led" filter="url(#filter0_d_0_1348)">
+<circle cx="52.9668" cy="10" r="2" fill="#FF9E6B"/>
+</g>
+<path id="label-line" d="M7.47118 10C7.47118 9.44772 7.91889 9 8.47118 9H32.4712C33.0235 9 33.4712 9.44772 33.4712 10V10C33.4712 10.5523 33.0235 11 32.4712 11H8.47118C7.91889 11 7.47118 10.5523 7.47118 10V10Z" fill="white" fill-opacity="0.12"/>
+</g>
+<defs>
+<filter id="filter0_d_0_1348" x="42.9668" y="0" width="20" height="20" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.478 0 0 0 0 0.27 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1348"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1348" result="shape"/>
+</filter>
+<path id="stroke0_0_1348" d="M0 5.2C0 4.0799 0 3.51984 0.217987 3.09202C0.409734 2.71569 0.715695 2.40973 1.09202 2.21799C1.51984 2 2.0799 2 3.2 2H59.884C61.0041 2 61.5641 2 61.992 2.21799C62.3683 2.40973 62.6743 2.71569 62.866 3.09202C63.084 3.51984 63.084 4.0799 63.084 5.2V14.8C63.084 15.9201 63.084 16.4802 62.866 16.908C62.6743 17.2843 62.3683 17.5903 61.992 17.782C61.5641 18 61.0041 18 59.884 18H3.2C2.0799 18 1.51984 18 1.09202 17.782C0.715695 17.5903 0.409734 17.2843 0.217987 16.908C0 16.4802 0 15.9201 0 14.8V5.2Z"/>
+</defs>
+</svg>

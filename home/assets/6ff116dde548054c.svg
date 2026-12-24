@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="426.024" height="245.972" viewBox="0 0 426.024 245.972" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group">
+<g id="Vector" opacity="0.9" filter="url(#filter0_n_0_1038)">
+<use xlink:href="#stroke0_0_1038" fill="url(#paint0_linear_0_1038)"/>
+<mask id="stroke1_0_1038" fill="white">
+<use xlink:href="#stroke0_0_1038"/>
+</mask>
+<path d="M233.466 4.88978L417.554 111.175C428.848 117.695 428.848 128.272 417.554 134.796L233.466 241.082C222.172 247.602 203.852 247.602 192.558 241.082L8.47026 134.796C-2.82342 128.277 -2.82342 117.7 8.47026 111.175L192.558 4.88978C203.852 -1.62993 222.172 -1.62993 233.466 4.88978Z" stroke-width="2" stroke="#3A2AC0" mask="url(#stroke1_0_1038)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_0_1038" x="0" y="0" width="426.024" height="245.972" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.83333331346511841 0.83333331346511841" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_1038">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_0_1038" x1="0" y1="122.986" x2="426.024" y2="122.986" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9A8CF8"/>
+<stop offset="1" stop-color="#6B56EB"/>
+</linearGradient>
+<path id="stroke0_0_1038" d="M233.466 4.88978L417.554 111.175C428.848 117.695 428.848 128.272 417.554 134.796L233.466 241.082C222.172 247.602 203.852 247.602 192.558 241.082L8.47026 134.796C-2.82342 128.277 -2.82342 117.7 8.47026 111.175L192.558 4.88978C203.852 -1.62993 222.172 -1.62993 233.466 4.88978Z"/>
+</defs>
+</svg>

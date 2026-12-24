@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38.39" height="80.59" viewBox="0 0 38.39 80.59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="group">
+<path id="step 6 body" d="M0.5 10.85L0.97 10.01L1.87 9.29L15.73 1.29L16.97 0.77L18.43 0.5H19.96L21.42 0.77L22.66 1.29L36.51 9.29L37.42 10.01L37.89 10.85V69.74L37.42 70.58L36.51 71.29L22.66 79.29L21.42 79.81L19.96 80.09H18.43L16.97 79.81L15.73 79.29L1.87 71.29L0.97 70.58L0.5 69.74V10.85Z" fill="url(#paint0_linear_0_758)" stroke-linejoin="round" stroke="#C9C9D1"/>
+<path id="step 6 lid" d="M36.51 9.29L37.42 10.01L37.89 10.85V11.74L37.42 12.58L36.51 13.29L22.66 21.29L21.42 21.81L19.96 22.09H18.43L16.97 21.81L15.73 21.29L1.87 13.29L0.97 12.58L0.5 11.74V10.85L0.97 10.01L1.87 9.29L15.73 1.29L16.97 0.77L18.43 0.5H19.96L21.42 0.77L22.66 1.29L36.51 9.29Z" fill="white" stroke-linejoin="round" stroke="#C9C9D1"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_758" x1="0.5" y1="40.295" x2="37.89" y2="40.295" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ECECF0"/>
+<stop offset="0.425101" stop-color="#ECECF0"/>
+<stop offset="0.574874" stop-color="#DCDCE2"/>
+<stop offset="1" stop-color="#DCDCE2"/>
+</linearGradient>
+</defs>
+</svg>
