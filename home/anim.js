@@ -31,6 +31,12 @@ css.textContent=`
 .r2r-st>p{font-size:24px!important;line-height:1.4!important;letter-spacing:-.03em!important}
 .r2r-band{position:absolute;left:0;top:0;width:438px;height:738px;opacity:0;transform:translate(var(--x,0),var(--y,0));transition:opacity .4s ease var(--bd,0s),transform .8s cubic-bezier(.22,.8,.2,1) var(--bd,0s);pointer-events:none}
 .r2r-band.on{opacity:1;transform:none}
+@keyframes r2rLed{0%,100%{opacity:1}50%{opacity:.25}}
+.r2r-led{animation:r2rLed 2.2s steps(2,jump-none) infinite}
+@keyframes r2rFlow{0%{stroke-dashoffset:.14;opacity:0}12%{opacity:1}80%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+.r2r-flow{stroke-dasharray:.14 .86;animation:r2rFlow 2.4s cubic-bezier(.45,.1,.4,1) infinite}
+@keyframes r2rDot{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.r2r-dot{transform-box:fill-box;transform-origin:center;animation:r2rDot 1.6s ease-in-out infinite}
 .r2r-band:not(.on){transition:opacity .25s ease,transform .6s cubic-bezier(.4,0,.6,1)}
 .r2r-path{position:absolute;left:0;top:0;width:438px;height:738px;pointer-events:none;overflow:visible}
 .r2r-path .trk{stroke-dasharray:.22 .78;stroke-dashoffset:.22;opacity:0}
@@ -115,7 +121,16 @@ if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)
   +'<path class="trk" pathLength="1" d="M-20 537.5L458 261.5" stroke="url(#r2rg)" stroke-width="2" stroke-linecap="round" fill="none"/>';
  stage.children[0].after(trk);
  // one picture per step, moved as a whole so the card, its connector and the server never come apart
- const ills=SRC.map(src=>{const im=document.createElement('img');im.className='r2r-band';im.alt='';im.src=src;im.width=438;im.height=738;stage.appendChild(im);return [im];});
+ const ills=SRC.map(src=>{const im=document.createElement('div');im.className='r2r-band';stage.appendChild(im);
+   // inline the picture so its parts can move: server lights blink, connectors carry a pulse, status dots breathe
+   fetch(src).then(r=>r.text()).then(t=>{im.innerHTML=t;const svg=im.querySelector('svg');if(!svg)return;svg.style.display='block';
+    if(reduce)return;
+    svg.querySelectorAll('circle[transform^="matrix(0.866"]').forEach((c,i)=>{c.classList.add('r2r-led');c.style.animationDelay=(-(i*.37)%2.2).toFixed(2)+'s';});
+    svg.querySelectorAll('path[stroke="#D8D3F8"],path[stroke="#C6BCFB"]').forEach((pth,i)=>{if(pth.getAttribute('fill')&&pth.getAttribute('fill')!=='none')return;
+     const f=pth.cloneNode();f.setAttribute('stroke','#6b56eb');f.setAttribute('stroke-width','1.5');f.setAttribute('pathLength','1');f.setAttribute('stroke-linecap','round');
+     f.removeAttribute('opacity');f.classList.add('r2r-flow');f.style.animationDelay=(-i*.7)+'s';pth.after(f);});
+    svg.querySelectorAll('circle:not([transform])').forEach(c=>{const fl=(c.getAttribute('fill')||'').toUpperCase();if(fl==='#6B56EB'||fl==='#E8622A'){c.classList.add('r2r-dot');}});
+   });return [im];});
  // Book a demo under the last statement: the page's dark button with its own label
  const cta=sec.querySelector('.r2r-cta');const src=q('607:15907')&&q('607:15907').querySelector('[data-name="label-roll"]');
  if(cta&&src){const b=src.parentElement.cloneNode(true);b.querySelectorAll('[data-name="label-roll"] p').forEach(p=>p.textContent='Book a demo');b.style.alignSelf='flex-start';cta.replaceWith(b);}
@@ -445,4 +460,41 @@ io.observe(row);
    if(seg===3){bump('1102:1284',4);pop('1102:1275');pop('1102:1277');glow('1102:1277','#4caf6a',900);}}
   requestAnimationFrame(frame);};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!run){run=true;t0=null;lastB=-1;lastL=-1;prevT=0;requestAnimationFrame(frame);}else if(!e.isIntersecting){run=false;}}),{threshold:.35}).observe(q('1102:1208'));
+})();
+
+// ---------- the stack: layers drop onto your hardware one by one, labels light up with them, then the stack breathes ----------
+(()=>{const q=id=>document.querySelector(`[data-node-id="${id}"]`);const stage=q('1102:1018');
+ if(!stage||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // groups use display:contents, so move the boxes inside them
+ const boxes=(...ids)=>{const out=[];const walk=e=>[...e.children].forEach(c=>getComputedStyle(c).display==='contents'?walk(c):out.push(c));
+  ids.forEach(id=>{const g=q(id);if(g)(getComputedStyle(g).display==='contents'?walk(g):out.push(g));});return out;};
+ const layers=[ // [boxes, drop delay ms, float amplitude px, phase]
+  [boxes('1102:1125','1102:1136'),300,2,0],
+  [boxes('1102:1152','1102:1164','1102:1173'),600,4,.9],
+  [boxes('1102:1174','1102:1146','1102:1150','1102:1202','1102:1203','1102:1204','1102:1205','1102:1206'),900,6,1.8]];
+ const rows=[[['1102:1040','1102:1041','1102:1059'],0],[['1102:1060','1102:1061','1102:1080'],300],[['1102:1081','1102:1082','1102:1102'],600],[['1102:1103','1102:1104','1102:1120'],900]]
+  .map(([ids,d])=>[ids.map(q).filter(Boolean),d]);
+ const bracket=q('1102:1121'),tag=q('1102:1122');if(bracket)bracket.style.transformOrigin='50% 0';
+ const tiles=boxes('1102:1183');const pulses=['1102:1203','1102:1204','1102:1205','1102:1206'].map(q).filter(Boolean);
+ const css=document.createElement('style');css.textContent=`
+ @keyframes stkTile{0%,100%{filter:none}40%{filter:brightness(1.6) drop-shadow(0 0 6px #c6bcfb)}}
+ .stk-tile{animation:stkTile .9s ease-in-out}
+ @keyframes stkRise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+ .stk-pulse{animation:stkRise 2.4s cubic-bezier(.3,.1,.3,1) infinite}`;document.head.appendChild(css);
+ const back=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ let t0=null,run=false,lastTile=0;
+ const frame=now=>{if(!run)return;if(t0===null)t0=now;const t=now-t0;
+  layers.forEach(([els,d,amp,ph])=>{const p=clamp((t-d)/700);const y=-48*(1-back(p))+(p>=1?-amp*(.5-.5*Math.cos((t-d-700)/2200*Math.PI*2+ph)):0);
+   els.forEach(e=>{e.style.transform=`translate3d(0,${y.toFixed(2)}px,0)`;e.style.opacity=Math.min(1,p*1.6).toFixed(3);});});
+  rows.forEach(([els,d])=>{const p=clamp((t-d-250)/500),e3=1-Math.pow(1-p,3);els.forEach(e=>{e.style.opacity=e3.toFixed(3);e.style.transform=`translate3d(${(-14*(1-e3)).toFixed(2)}px,0,0)`;});});
+  if(bracket){const p=clamp((t-1100)/600),e3=1-Math.pow(1-p,3);bracket.style.transform=`scaleY(${e3.toFixed(3)})`;}
+  if(tag){const p=clamp((t-1500)/450);tag.style.opacity=p.toFixed(3);tag.style.transform=`translate3d(0,${(8*(1-back(p))).toFixed(2)}px,0)`;}
+  // the compute layer is busy: a tile lights up every so often
+  if(t>1800&&tiles.length&&now-lastTile>420){lastTile=now;const e=tiles[Math.floor(Math.random()*tiles.length)];e.classList.remove('stk-tile');void e.offsetWidth;e.classList.add('stk-tile');}
+  requestAnimationFrame(frame);};
+ pulses.forEach((e,i)=>{e.classList.add('stk-pulse');e.style.animationDelay=(-i*.6)+'s';});
+ // start hidden so the build-up is seen
+ [...layers.flatMap(l=>l[0]),...rows.flatMap(r=>r[0]),tag].filter(Boolean).forEach(e=>e.style.opacity=0);if(bracket)bracket.style.transform='scaleY(0)';
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!run){run=true;requestAnimationFrame(frame);}else if(!e.isIntersecting&&run){run=false;}}),{threshold:.3}).observe(stage);
 })();
