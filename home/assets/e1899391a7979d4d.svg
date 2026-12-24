@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="66.1896" height="59.3398" viewBox="0 0 66.1896 59.3398" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="lilac block body" d="M0.29 19.2328L0.4814 18.3802L1.0498 17.5914L1.9546 16.9128L29.0754 1.2528L30.2528 0.7308L31.6274 0.4002L33.0948 0.29L34.568 0.4002L35.9368 0.7308L37.1142 1.2528L64.235 16.9128L65.1398 17.5914L65.7082 18.3802L65.8996 19.2328V40.1128L65.7082 40.9596L65.1398 41.7542L64.235 42.4328L37.1142 58.0928L35.9368 58.6148L34.568 58.9396L33.0948 59.0498L31.6274 58.9396L30.2528 58.6148L29.0754 58.0928L1.9546 42.4328L1.0498 41.7542L0.4814 40.9596L0.29 40.1128V19.2328Z" fill="url(#paint0_linear_0_873)" stroke-width="0.58" stroke-linejoin="round" stroke="#2E1F9E"/>
+<defs>
+<linearGradient id="paint0_linear_0_873" x1="0.29" y1="29.6699" x2="65.8996" y2="29.6699" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5B47E4"/>
+<stop offset="0.45051" stop-color="#5B47E4"/>
+<stop offset="0.54952" stop-color="#3A2AC0"/>
+<stop offset="1" stop-color="#3A2AC0"/>
+</linearGradient>
+</defs>
+</svg>

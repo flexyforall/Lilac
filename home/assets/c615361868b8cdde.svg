@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="964.285" height="298.916" viewBox="0 0 964.285 298.916" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="line">
+<use xlink:href="#stroke0_0_1527" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke0_0_1527" stroke="url(#paint0_radial_0_1527)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_1527" cx="0" cy="0" r="1" gradientTransform="matrix(-287.08 -14.3809 23.3935 -40.7026 725.944 128.587)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<path id="stroke0_0_1527" d="M0.00703887 298.416C0.00703887 298.416 529.159 290.966 964.007 0.415737" stroke-miterlimit="10"/>
+</defs>
+</svg>

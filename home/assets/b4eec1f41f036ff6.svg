@@ -1,0 +1,91 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="517.168" height="296.789" viewBox="0 0 517.168 296.789" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="lines">
+<path id="line" d="M0.00289924 170.462C0.00289924 170.462 283.815 173.614 517.047 296.558" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<path id="line_2" d="M0.00289924 167.519C0.00289924 167.519 283.815 170.251 517.047 276.802" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<g id="line_3">
+<use xlink:href="#stroke0_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke0_0_819" stroke="url(#paint0_radial_0_819)"/>
+<use xlink:href="#stroke0_0_819" stroke="url(#paint1_radial_0_819)"/>
+</g>
+<g id="line_4">
+<use xlink:href="#stroke1_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke1_0_819" stroke="url(#paint2_radial_0_819)"/>
+</g>
+<path id="line_5" d="M0.00289924 158.693C0.00289924 158.693 283.815 160.164 517.047 217.537" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<g id="line_6">
+<use xlink:href="#stroke2_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke2_0_819" stroke="url(#paint3_radial_0_819)"/>
+</g>
+<path id="line_7" d="M0.00289924 152.808C0.00289924 152.808 283.815 153.438 517.047 178.027" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<path id="line_8" d="M0.00289924 149.866C0.00289924 149.866 283.815 150.076 517.047 158.272" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<path id="line_9" d="M0.00289924 146.923C0.00289924 146.923 283.815 146.713 517.047 138.517" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<g id="line_10">
+<use xlink:href="#stroke3_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke3_0_819" stroke="url(#paint4_radial_0_819)"/>
+</g>
+<g id="line_11">
+<use xlink:href="#stroke4_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke4_0_819" stroke="url(#paint5_radial_0_819)"/>
+</g>
+<g id="line_12">
+<use xlink:href="#stroke5_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke5_0_819" stroke="url(#paint6_radial_0_819)"/>
+</g>
+<path id="line_13" d="M0.00289924 135.154C0.00289924 135.154 283.815 133.263 517.047 59.4964" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<path id="line_14" d="M0.00289924 132.212C0.00289924 132.212 283.815 129.9 517.047 39.7412" stroke-width="0.52207" stroke-miterlimit="10" stroke="white" stroke-opacity="0.1"/>
+<g id="line_15">
+<use xlink:href="#stroke6_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke6_0_819" stroke="url(#paint7_radial_0_819)"/>
+</g>
+<g id="line_16">
+<use xlink:href="#stroke7_0_819" stroke="white" stroke-opacity="0.1"/>
+<use xlink:href="#stroke7_0_819" stroke="url(#paint8_radial_0_819)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(203.829 27.2098 -32.2362 15.4365 31.5554 172.677)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(86.4539 49.727 -28.3538 10.4681 439.214 225.166)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.746816" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(117.375 28.171 -8.85784 4.90944 118.009 162.353)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(46.3822 -24.5727 27.1173 10.8695 452.781 171.368)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint4_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(179.849 -13.1693 1.97427 5.72554 55.5353 141.561)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint5_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(-273.56 15.9524 1.17007 -14.1968 508.945 99.1041)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint6_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(108.541 -28.0623 5.60378 4.60272 126.844 129.784)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint7_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(122.108 -51.0556 6.90233 18.4748 113.276 112.771)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint8_radial_0_819" cx="0" cy="0" r="1" gradientTransform="matrix(-153.976 -6.08517 12.5472 -17.223 389.361 54.4656)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<path id="stroke0_0_819" d="M0.00289924 164.577C0.00289924 164.577 283.815 166.889 517.047 257.048" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke1_0_819" d="M0.00289924 161.634C0.00289924 161.634 283.815 163.526 517.047 237.292" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke2_0_819" d="M0.00289924 155.75C0.00289924 155.75 283.815 156.801 517.047 197.782" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke3_0_819" d="M0.00289924 143.981C0.00289924 143.981 283.815 143.351 517.047 118.762" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke4_0_819" d="M0.00289924 141.039C0.00289924 141.039 283.815 139.988 517.047 99.0067" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke5_0_819" d="M0.00289924 138.096C0.00289924 138.096 283.815 136.625 517.047 79.2516" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke6_0_819" d="M0.00289924 129.27C0.00289924 129.27 283.815 126.538 517.047 19.9861" stroke-width="0.52207" stroke-miterlimit="10"/>
+<path id="stroke7_0_819" d="M0.00292689 126.327C0.00292689 126.327 283.815 123.175 517.047 0.230917" stroke-width="0.52207" stroke-miterlimit="10"/>
+</defs>
+</svg>

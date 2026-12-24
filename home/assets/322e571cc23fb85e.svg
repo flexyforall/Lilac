@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="177.366" height="102.405" viewBox="0 0 177.366 102.405" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="group">
+<g id="line" opacity="0.9" filter="url(#filter0_n_0_971)">
+<use xlink:href="#stroke0_0_971" fill="url(#paint0_linear_0_971)"/>
+<mask id="stroke1_0_971" fill="white">
+<use xlink:href="#stroke0_0_971"/>
+</mask>
+<path d="M97.1985 2.03575L173.839 46.2854C178.541 48.9997 178.541 53.4031 173.839 56.1195L97.1985 100.369C92.4966 103.083 84.8693 103.083 80.1674 100.369L3.52641 56.1195C-1.17547 53.4052 -1.17547 49.0017 3.52641 46.2854L80.1674 2.03575C84.8693 -0.678585 92.4966 -0.678585 97.1985 2.03575Z" stroke-width="1.23184" stroke="#3A2AC0" mask="url(#stroke1_0_971)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_n_0_971" x="8.9407e-08" y="0" width="177.366" height="102.405" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.6912398338317871 1.6912398338317871" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_0_971">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_0_971" x1="0" y1="51.2024" x2="177.366" y2="51.2024" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9A8CF8"/>
+<stop offset="1" stop-color="#6B56EB"/>
+</linearGradient>
+<path id="stroke0_0_971" d="M97.1985 2.03575L173.839 46.2854C178.541 48.9997 178.541 53.4031 173.839 56.1195L97.1985 100.369C92.4966 103.083 84.8693 103.083 80.1674 100.369L3.52641 56.1195C-1.17547 53.4052 -1.17547 49.0017 3.52641 46.2854L80.1674 2.03575C84.8693 -0.678585 92.4966 -0.678585 97.1985 2.03575Z"/>
+</defs>
+</svg>
