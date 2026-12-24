@@ -13,6 +13,12 @@ css.textContent=`
 .held-bar i:nth-child(1){top:14px}.held-bar i:nth-child(2){top:21px}.held-bar i:nth-child(3){top:28px}
 @keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5);filter:none}40%{opacity:.35;transform:scale(.8);filter:none}55%{opacity:1;transform:scale(1.7);filter:brightness(2.2) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #b3a8ff)}70%{opacity:.9;transform:scale(1.3);filter:brightness(1.6) drop-shadow(0 0 3px #b3a8ff)}}
 .twk{animation:twinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite;transform-origin:center;mix-blend-mode:normal!important}
+/* letter roll on hover (from Concept 1) */
+.roll{display:inline-flex;overflow:hidden;height:1.4em;line-height:1.4em;vertical-align:top}
+.roll i{font-style:normal;display:inline-block;white-space:pre;transition:transform .45s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*18ms);text-shadow:0 1.4em 0 currentColor}
+.rb:hover .roll i,.rb:focus-visible .roll i{transform:translateY(-1.4em)}
+.rb [data-name="arrows"]{transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.rb:hover [data-name="arrows"],.rb:focus-visible [data-name="arrows"]{transform:translate(20px,-20px)}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -57,6 +63,13 @@ document.head.appendChild(css);
 // ---------- sparkles near the illustrations twinkle ----------
 if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)return;[...g.children].forEach((d,k)=>{const e=d.firstElementChild&&d.firstElementChild.dataset.name==='dot'?d.firstElementChild:d;
  e.classList.add('twk');e.style.setProperty('--tw',(1.8+Math.random()*1.6).toFixed(2)+'s');e.style.setProperty('--td',(-Math.random()*3).toFixed(2)+'s');});});
+
+// ---------- buttons and menu: letters roll up on hover (Concept 1), arrows slide through ----------
+const roll=(node,host)=>{const txt=node.textContent;if(!txt.trim())return;const r=document.createElement('span');r.className='roll';r.setAttribute('aria-label',txt);
+ r.innerHTML=[...txt].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c.replace('&','&amp;')}</i>`).join('');node.replaceWith(r);host.classList.add('rb');};
+document.querySelectorAll('#header .nl,#header .hb').forEach(el=>{const t=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t)roll(t,el);});
+document.querySelectorAll('[data-name="label-roll"]').forEach(lr=>{const ps=lr.querySelectorAll('p');if(ps.length<2)return;ps[1].style.display='none';
+ const t=ps[0].firstChild;if(t&&t.nodeType===3)roll(t,lr.parentElement);lr.parentElement.style.cursor='pointer';});
 
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
