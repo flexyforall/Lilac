@@ -262,13 +262,13 @@ const setN=n=>{OFF.forEach((_,i)=>{let st=i<n?'pass':i===n?'test':'idle';if(held
  spark.forEach((e,k)=>{e.style.visibility=show?'':'hidden';if(show)e.style.left=(sparkX[k]+OFF[n])+'px';});
  if(n<7)setBadge(`Burn-in test ${n+1} / 7`);else setBadge(held?'6 passed, 1 held':'All 7 passed');};
 let n1=3,t1=[];const at1=(ms,f)=>t1.push(setTimeout(f,ms));
-const cycle1=()=>{held=false;setN(0);let t=1300;
- [1,2,3].forEach(n=>{at1(t,()=>setN(n));t+=1300;});
+const cycle1=()=>{held=false;setN(0);const STEP=800;let t=STEP;
+ [1,2,3].forEach(n=>{at1(t,()=>setN(n));t+=STEP;});
  // the 4th tower turns orange: the agent holds that server and says so
- at1(t-650,()=>{held=true;setBar2(3,'held');setBadge('Agent: 1 server held, burn-in continues',true);});
- t+=1900;
- [4,5,6,7].forEach(n=>{at1(t,()=>setN(n));t+=1300;});
- at1(t+600,cycle1);};
+ at1(t-400,()=>{held=true;setBar2(3,'held');setBadge('Agent: 1 server held, burn-in continues',true);});
+ t+=1300;
+ [4,5,6,7].forEach(n=>{at1(t,()=>setN(n));t+=STEP;});
+ at1(t+1000,cycle1);};
 const play1=()=>{cycle1();},stop1=()=>{t1.forEach(clearTimeout);t1=[];held=false;setN(3);setBadge('Burn-in test 4 / 7');};
 
 // 2. Enterprises: the pool serves each way of running GPUs in turn
