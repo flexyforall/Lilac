@@ -28,6 +28,7 @@ css.textContent=`
 .pcard [data-node-id="1120:1418"]{opacity:0;transform:translate(-4px,4px);transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}
 .pcard:hover [data-node-id="1120:1418"],.pcard:focus-visible [data-node-id="1120:1418"]{opacity:1;transform:none}
 /* rack to revenue: six steps while the section is pinned */
+.r2r-st>p{font-size:24px!important;line-height:1.4!important;letter-spacing:-.03em!important}
 .r2r-band{position:absolute;left:-1px;top:0;width:438px;height:738px;opacity:0;transform:translateY(12px);transition:opacity .3s ease var(--bd,0s),transform .55s cubic-bezier(.2,.8,.2,1) var(--bd,0s);pointer-events:none}
 .r2r-band.on{opacity:1;transform:none}
 .r2r-band.gone{opacity:0;transform:translateY(-8px)}
