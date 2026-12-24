@@ -16,6 +16,8 @@ css.textContent=`
 @keyframes lfade{from{opacity:0}}
 .spin-o{animation:lrot 9s linear infinite}
 .spin-l{animation:lrot 4s linear infinite}
+.ring-on::after{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 50%,rgba(255,255,255,.3))!important}
+.ring-off::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 50%,rgba(255,255,255,.03))!important}
 .chipfx,.chipfx>*{transition:background .4s,border-color .4s,box-shadow .4s,color .4s,filter .4s}
 .ldp{position:absolute;top:113px;width:4px;height:4px;border-radius:50%;background:#ff9e6b;box-shadow:0 0 10px #ff7a45;animation:lflow 1.6s linear infinite}
 .wait-dot{background:#ff9e6b;border-radius:50%;box-shadow:0 0 6px #ff7a45;animation:lbeat 1s infinite}
@@ -78,9 +80,9 @@ let n1=3,t1;const play1=()=>{t1=setInterval(()=>{n1=(n1+1)%8;setN(n1);},1300);},
 const chips=['1102:841','1102:860','1102:876','1102:897'].map(q);
 chips.forEach(c=>c.classList.add('chipfx'));
 const setChip=(c,on,orig)=>{const bg=c.firstElementChild,p=c.querySelector('p'),img=c.querySelector('img');
- if(on===orig){c.style.borderColor=c.style.boxShadow=bg.style.background=p.style.color=img.style.filter='';return;}
- if(on){c.style.borderColor='#ffffff8c';c.style.boxShadow='0 0 16px #6b56eb73';bg.style.background='linear-gradient(#8b7bf2,#6b56eb)';p.style.color='#fff';img.style.filter='brightness(0) invert(1)';}
- else{c.style.borderColor='#ffffff38';c.style.boxShadow='none';bg.style.background='#000';p.style.color='#d4d4da';img.style.filter='brightness(0) invert(.8)';}};
+ if(on===orig){c.classList.remove('ring-on','ring-off');c.style.boxShadow=bg.style.background=p.style.color=img.style.filter='';return;}
+ if(on){c.classList.add('ring-on');c.classList.remove('ring-off');c.style.boxShadow='0 0 16px #6b56eb73';bg.style.background='linear-gradient(#8b7bf2,#6b56eb)';p.style.color='#fff';img.style.filter='brightness(0) invert(1)';}
+ else{c.classList.add('ring-off');c.classList.remove('ring-on');c.style.boxShadow='none';bg.style.background='#000';p.style.color='#d4d4da';img.style.filter='brightness(0) invert(.8)';}};
 const pool=['1102:828','1102:829','1102:830','1102:831','1102:832','1102:833','1102:834','1102:835','1102:836'].map(q);
 pool.forEach(x=>x.style.transition='background-color .3s');
 const setPool=on=>pool.forEach((x,i)=>x.style.backgroundColor=on.includes(i)?'#fff':'#ffffff80');
