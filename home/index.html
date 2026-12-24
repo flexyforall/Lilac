@@ -94,7 +94,7 @@ html.loading{overflow:hidden}
 [data-node-id="1380:17016"]{border-image:linear-gradient(90deg,#6b56eb 0%,#6b56eb 14%,rgba(158,143,245,0) 100%) 1}
 
 /* header: built from the UI kit (Nav link, Header button, Dropdown / Solutions, Menu item) with their states */
-#header{position:absolute;left:299px;top:0;width:842px;height:84px;display:flex;gap:4px;align-items:center;padding:12px 8px;box-sizing:border-box;z-index:20}
+#header{position:fixed;left:max(299px,calc(50% - 421px));top:0;width:842px;height:84px;display:flex;gap:4px;align-items:center;padding:12px 8px;box-sizing:border-box;z-index:100}
 #header .nav-bar{display:flex;height:60px;background:#000;border-radius:8px;-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
 #header .logo{width:72px;height:60px;display:grid;place-items:center;flex:none}
 #header .logo img{display:block;width:24px;height:24px}
@@ -365,6 +365,7 @@ const LOGO='<svg aria-hidden="true" width="37" height="37" viewBox="0 0 37 37" f
 })();
 
 </script>
+<script>(()=>{const h=document.getElementById('header');if(h)document.body.appendChild(h);})();</script>
 <script src="anim.js"></script>
 <script>
 // Solutions dropdown: opens on hover or click, closes on leave, Escape or a click outside
