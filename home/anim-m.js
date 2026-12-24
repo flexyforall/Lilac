@@ -141,6 +141,18 @@ if(reduce)return;
  const vis=parts.filter(e=>e.offsetWidth>0&&getComputedStyle(e).position==='absolute');
  vis.sort((a,b)=>a.offsetTop-b.offsetTop).forEach((e,i)=>{e.classList.add('mrise');e.style.setProperty('--d',(i*.06).toFixed(2)+'s');});
  card.querySelectorAll('[data-name="dot"]').forEach(d=>d.classList.add('mdot'));
+ // inline the drawings so the same life as on desktop runs inside: server lights blink, connectors carry a pulse
+ card.querySelectorAll('img[src$=".svg"]').forEach((img,j)=>fetch(img.getAttribute('src')).then(r=>r.text()).then(t=>{
+  const d=document.createElement('div');d.innerHTML=t;const svg=d.querySelector('svg');if(!svg)return;
+  const pre='mr'+Math.random().toString(36).slice(2,7)+'_';svg.querySelectorAll('[id]').forEach(e=>e.id=pre+e.id);
+  svg.innerHTML=svg.innerHTML.replace(/url\(#/g,'url(#'+pre).replace(/href="#/g,'href="#'+pre);
+  svg.setAttribute('class',img.getAttribute('class')||'');svg.style.overflow='visible';img.replaceWith(svg);
+  svg.querySelectorAll('circle[transform^="matrix(0.866"]').forEach((c,i)=>{c.classList.add('r2r-led');c.style.animationDelay=(-(i*.37)%2.2).toFixed(2)+'s';});
+  svg.querySelectorAll('path[stroke="#D8D3F8"],path[stroke="#C6BCFB"]').forEach((pth,i)=>{if(pth.getAttribute('fill')&&pth.getAttribute('fill')!=='none')return;
+   const f=pth.cloneNode();f.setAttribute('stroke','#6b56eb');f.setAttribute('stroke-width','1.5');f.setAttribute('pathLength','1');f.setAttribute('stroke-linecap','round');
+   f.removeAttribute('opacity');f.classList.add('r2r-flow');f.style.animationDelay=(-i*.7)+'s';pth.after(f);});
+  svg.querySelectorAll('circle:not([transform])').forEach(c=>{const fl=(c.getAttribute('fill')||'').toUpperCase();if(fl==='#6B56EB'||fl==='#E8622A')c.classList.add('r2r-dot');});
+ }));
  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){card.classList.add('min');o.disconnect();}}),{threshold:.25}).observe(card);});})();
 
 // ---------- lines: the CTA and proof lines get the same running streaks as on desktop ----------
