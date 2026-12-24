@@ -35,6 +35,20 @@ css.textContent=`
 .r2r-st.on{opacity:1;transform:none;pointer-events:auto}
 [data-name="steps"]>div{cursor:pointer}
 [data-name="steps"]>div p{transition:color .35s}
+/* light runs along the lines (Concept 1): each gradient highlight travels down its line */
+.lines-svg .pulse{fill:none;stroke-width:1;stroke-dasharray:.0135 2;animation-timing-function:linear;animation-iteration-count:infinite}
+.lines-svg .pulse.k0{animation-name:lrun0}@keyframes lrun0{from{stroke-dashoffset:0.1600}to{stroke-dashoffset:-1.0500}}
+.lines-svg .pulse.k1{animation-name:lrun1}@keyframes lrun1{from{stroke-dashoffset:0.1730}to{stroke-dashoffset:-1.0370}}
+.lines-svg .pulse.k2{animation-name:lrun2}@keyframes lrun2{from{stroke-dashoffset:0.1860}to{stroke-dashoffset:-1.0240}}
+.lines-svg .pulse.k3{animation-name:lrun3}@keyframes lrun3{from{stroke-dashoffset:0.1990}to{stroke-dashoffset:-1.0110}}
+.lines-svg .pulse.k4{animation-name:lrun4}@keyframes lrun4{from{stroke-dashoffset:0.2120}to{stroke-dashoffset:-0.9980}}
+.lines-svg .pulse.k5{animation-name:lrun5}@keyframes lrun5{from{stroke-dashoffset:0.2250}to{stroke-dashoffset:-0.9850}}
+.lines-svg .pulse.k6{animation-name:lrun6}@keyframes lrun6{from{stroke-dashoffset:0.2380}to{stroke-dashoffset:-0.9720}}
+.lines-svg .pulse.k7{animation-name:lrun7}@keyframes lrun7{from{stroke-dashoffset:0.2510}to{stroke-dashoffset:-0.9590}}
+.lines-svg .pulse.k8{animation-name:lrun8}@keyframes lrun8{from{stroke-dashoffset:0.2640}to{stroke-dashoffset:-0.9460}}
+.lines-svg .pulse.k9{animation-name:lrun9}@keyframes lrun9{from{stroke-dashoffset:0.2770}to{stroke-dashoffset:-0.9330}}
+.lines-svg .pulse.k10{animation-name:lrun10}@keyframes lrun10{from{stroke-dashoffset:0.2900}to{stroke-dashoffset:-0.9200}}
+.lines-svg .pulse.k11{animation-name:lrun11}@keyframes lrun11{from{stroke-dashoffset:0.3030}to{stroke-dashoffset:-0.9070}}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -129,6 +143,14 @@ document.querySelectorAll('[data-name="label-roll"]').forEach(lr=>{const ps=lr.q
  document.querySelectorAll('.page p').forEach(p=>{if(p.closest(skip)||!p.textContent.trim())return;split(p);p.classList.add('rvg');
   [...p.querySelectorAll('.wd>span')].reverse().forEach((k,i)=>k.style.transitionDelay=(i*.02).toFixed(3)+'s');io.observe(p);});
 })();
+
+// ---------- lines: the bright gradient parts turn into streaks that run along the lines ----------
+if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http://www.w3.org/2000/svg';
+ const lit=[...svg.querySelectorAll('[stroke^="url("]')];const g=document.createElementNS(NS,'g');
+ lit.forEach((p,i)=>{let d=p.getAttribute('d');if(!d){const h=p.getAttribute('href')||p.getAttribute('xlink:href');const r=h&&svg.querySelector(h);d=r&&r.getAttribute('d');}if(!d)return;p.style.opacity='0';const t=(3.6+((i*37)%23)/10)+'s',del=(-((i*53)%41)/10)+'s';
+  for(let k=0;k<12;k++){const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('pathLength','1');e.setAttribute('class','pulse k'+k);
+   e.setAttribute('stroke','#fff');e.setAttribute('stroke-opacity',Math.pow(1-k/12,1.6).toFixed(3));e.style.animationDuration=t;e.style.animationDelay=del;g.appendChild(e);}});
+ svg.appendChild(g);});
 
 // ---------- path cards ----------
 const cards=['1102:735','1102:818','1102:929'].map(q);
