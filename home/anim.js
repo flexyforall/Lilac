@@ -28,8 +28,9 @@ css.textContent=`
 .pcard [data-node-id="1120:1418"]{opacity:0;transform:translate(-4px,4px);transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}
 .pcard:hover [data-node-id="1120:1418"],.pcard:focus-visible [data-node-id="1120:1418"]{opacity:1;transform:none}
 /* rack to revenue: six steps while the section is pinned */
-.r2r-ill{position:absolute;left:-1px;top:0;width:438px;height:738px;opacity:0;transition:opacity .45s ease;pointer-events:none}
-.r2r-ill.on{opacity:1}
+.r2r-band{position:absolute;left:-1px;top:0;width:438px;height:738px;opacity:0;transform:translateY(12px);transition:opacity .3s ease var(--bd,0s),transform .55s cubic-bezier(.2,.8,.2,1) var(--bd,0s);pointer-events:none}
+.r2r-band.on{opacity:1;transform:none}
+.r2r-band.gone{opacity:0;transform:translateY(-8px)}
 [data-name="col-statement"]{display:grid!important;align-content:center}
 .r2r-st{grid-area:1/1;display:flex;flex-direction:column;gap:32px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .r2r-st.on{opacity:1;transform:none;pointer-events:auto}
@@ -97,7 +98,14 @@ if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)
 // ---------- rack to revenue: the section pins and walks through its six steps as you scroll ----------
 (()=>{const sec=q('1380:17007');if(!sec)return;
  const rows=['1380:17016','1380:17023','1380:17030','1380:17037','1380:17044','1380:17051'].map(q);
- const ills=[...sec.querySelectorAll('.r2r-ill')],sts=[...sec.querySelectorAll('.r2r-st')];
+ const sts=[...sec.querySelectorAll('.r2r-st')];
+ // each step's picture is cut into horizontal bands (label, card, server, chips) that leave and arrive one after another,
+ // so the scene changes piece by piece over the same floor instead of swapping as a whole
+ const stage=q('1380:17058');[...stage.children].forEach((c,i)=>{if(i>0)c.style.visibility='hidden';});
+ const SRC=['intake','provisioning','burnin','handover','monitoring','repair'].map(n=>'assets/r2r-'+n+'.svg');
+ const CUT=[0,124,335,560,738];
+ const ills=SRC.map(src=>CUT.slice(0,-1).map((y,b)=>{const im=document.createElement('img');im.className='r2r-band';im.alt='';im.src=src;im.width=438;im.height=738;
+   im.style.clipPath=`inset(${y}px 0 ${738-CUT[b+1]}px 0)`;stage.appendChild(im);return im;}));
  // Book a demo under the last statement: the page's dark button with its own label
  const cta=sec.querySelector('.r2r-cta');const src=q('607:15907')&&q('607:15907').querySelector('[data-name="label-roll"]');
  if(cta&&src){const b=src.parentElement.cloneNode(true);b.querySelectorAll('[data-name="label-roll"] p').forEach(p=>p.textContent='Book a demo');b.style.alignSelf='flex-start';cta.replaceWith(b);}
@@ -105,7 +113,9 @@ if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)
  const paint=(r,on)=>{const ps=r.querySelectorAll('p');ps[0].style.color=on?'#6b56eb':'';ps[1].style.color=on?'#0b0b0d':'';ps[1].style.fontWeight=on?'500':'400';
   r.style.borderTopColor=on?'#6b56eb':'#e7e7e8';r.style.borderImage=on?'':'none';const im=r.querySelector('img');if(im)im.src=on?ON:OFF;};
  setTimeout(()=>sts.forEach(st=>[...st.querySelectorAll('.wd>span')].reverse().forEach((k,i)=>k.style.transitionDelay=(i*.028).toFixed(3)+'s')),0);
- let cur=-1;const set=k=>{if(k===cur)return;cur=k;rows.forEach((r,i)=>paint(r,i===k));ills.forEach((e,i)=>e.classList.toggle('on',i+1===k&&k>0));sts.forEach((e,i)=>e.classList.toggle('on',i===k));};
+ let cur=-1,first=true;const set=k=>{if(k===cur)return;cur=k;rows.forEach((r,i)=>paint(r,i===k));ills.forEach((bands,i)=>bands.forEach((e,b)=>{const on=i===k;
+   if(on){e.style.setProperty('--bd',(first?0:.18+b*.09)+'s');e.classList.remove('gone');e.classList.add('on');}
+   else if(e.classList.contains('on')){e.style.setProperty('--bd',(b*.05)+'s');e.classList.remove('on');e.classList.add('gone');}}));first=false;sts.forEach((e,i)=>e.classList.toggle('on',i===k));};
  const runway=()=>sec.offsetHeight-738;
  const top0=()=>sec.getBoundingClientRect().top+scrollY-(innerHeight/2-369);
  const onScroll=()=>{const p=(scrollY-top0())/runway();set(Math.max(0,Math.min(5,Math.floor(p*6))));};
