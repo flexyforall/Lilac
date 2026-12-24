@@ -27,6 +27,14 @@ css.textContent=`
 .rvg.in .wd>span{transform:none}.rvg.in .rfade{opacity:1;transform:none}
 .pcard [data-node-id="1120:1418"]{opacity:0;transform:translate(-4px,4px);transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}
 .pcard:hover [data-node-id="1120:1418"],.pcard:focus-visible [data-node-id="1120:1418"]{opacity:1;transform:none}
+/* rack to revenue: six steps while the section is pinned */
+.r2r-ill{position:absolute;left:-1px;top:0;width:438px;height:738px;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.r2r-ill.on{opacity:1}
+[data-name="col-statement"]{display:grid!important;align-content:center}
+.r2r-st{grid-area:1/1;display:flex;flex-direction:column;gap:32px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.r2r-st.on{opacity:1;transform:none;pointer-events:auto}
+[data-name="steps"]>div{cursor:pointer}
+[data-name="steps"]>div p{transition:color .35s}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
@@ -72,6 +80,25 @@ document.head.appendChild(css);
 if(!reduce)['1102:800','1102:918','1102:1001'].forEach(id=>{const g=q(id);if(!g)return;[...g.children].forEach((d,k)=>{const e=d.firstElementChild&&d.firstElementChild.dataset.name==='dot'?d.firstElementChild:d;
  e.classList.add('twk');e.style.setProperty('--tw',(1.8+Math.random()*1.6).toFixed(2)+'s');e.style.setProperty('--td',(-Math.random()*3).toFixed(2)+'s');});});
 
+// ---------- rack to revenue: the section pins and walks through its six steps as you scroll ----------
+(()=>{const sec=q('1380:17007');if(!sec)return;
+ const rows=['1380:17016','1380:17023','1380:17030','1380:17037','1380:17044','1380:17051'].map(q);
+ const ills=[...sec.querySelectorAll('.r2r-ill')],sts=[...sec.querySelectorAll('.r2r-st')];
+ // Book a demo under the last statement: the page's dark button with its own label
+ const cta=sec.querySelector('.r2r-cta');const src=q('607:15907')&&q('607:15907').querySelector('[data-name="label-roll"]');
+ if(cta&&src){const b=src.parentElement.cloneNode(true);b.querySelectorAll('[data-name="label-roll"] p').forEach(p=>p.textContent='Book a demo');b.style.alignSelf='flex-start';cta.replaceWith(b);}
+ const ON='assets/90ffe2ef890c83a3.svg',OFF='assets/bc372a1692146a1b.svg';
+ const paint=(r,on)=>{const ps=r.querySelectorAll('p');ps[0].style.color=on?'#6b56eb':'';ps[1].style.color=on?'#0b0b0d':'';ps[1].style.fontWeight=on?'500':'400';
+  r.style.borderTopColor=on?'#6b56eb':'#e7e7e8';r.style.borderImage=on?'':'none';const im=r.querySelector('img');if(im)im.src=on?ON:OFF;};
+ setTimeout(()=>sts.forEach(st=>[...st.querySelectorAll('.wd>span')].reverse().forEach((k,i)=>k.style.transitionDelay=(i*.028).toFixed(3)+'s')),0);
+ let cur=-1;const set=k=>{if(k===cur)return;cur=k;rows.forEach((r,i)=>paint(r,i===k));ills.forEach((e,i)=>e.classList.toggle('on',i+1===k&&k>0));sts.forEach((e,i)=>e.classList.toggle('on',i===k));};
+ const runway=()=>sec.offsetHeight-738;
+ const top0=()=>sec.getBoundingClientRect().top+scrollY-(innerHeight/2-369);
+ const onScroll=()=>{const p=(scrollY-top0())/runway();set(Math.max(0,Math.min(5,Math.floor(p*6))));};
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);set(0);onScroll();
+ rows.forEach((r,i)=>r.addEventListener('click',()=>scrollTo({top:top0()+runway()*(i+.5)/6,behavior:reduce?'auto':'smooth'})));
+})();
+
 // ---------- buttons and menu: letters roll up on hover (Concept 1), arrows slide through ----------
 const roll=(node,host)=>{const txt=node.textContent;if(!txt.trim())return;const r=document.createElement('span');r.className='roll';r.setAttribute('aria-label',txt);
  r.innerHTML=[...txt].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c.replace('&','&amp;')}</i>`).join('');node.replaceWith(r);host.classList.add('rb');};
@@ -97,6 +124,10 @@ document.querySelectorAll('[data-name="label-roll"]').forEach(lr=>{const ps=lr.q
   fades.forEach(f=>f.style.setProperty('--d',(base+Math.min(w.length,30)*.028).toFixed(2)+'s'));
   if(hero){const prev=window.__c1Go;window.__c1Go=()=>{g.classList.add('in');prev&&prev();};if(!document.documentElement.classList.contains('loading'))setTimeout(()=>g.classList.add('in'),50);}
   else io.observe(g);});
+ // every other piece of copy on the page reveals on its own, the same way
+ const skip='#header,.rb,.rvg,[data-name^="illustration"],[data-name="logo-grid"],[data-name="stage (animated)"],[data-name="content (animated)"],.ddm';
+ document.querySelectorAll('.page p').forEach(p=>{if(p.closest(skip)||!p.textContent.trim())return;split(p);p.classList.add('rvg');
+  [...p.querySelectorAll('.wd>span')].reverse().forEach((k,i)=>k.style.transitionDelay=(i*.02).toFixed(3)+'s');io.observe(p);});
 })();
 
 // ---------- path cards ----------
