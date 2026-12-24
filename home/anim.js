@@ -25,6 +25,8 @@ css.textContent=`
 .rvg .wd>span{transform:translate(.3em,118%) rotate(7deg);transform-origin:0 100%;transition:transform .8s cubic-bezier(.16,1,.3,1)}
 .rvg .rfade{opacity:0;transform:translateY(12px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .rvg.in .wd>span{transform:none}.rvg.in .rfade{opacity:1;transform:none}
+.pcard [data-node-id="1120:1418"]{opacity:0;transform:translate(-4px,4px);transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}
+.pcard:hover [data-node-id="1120:1418"],.pcard:focus-visible [data-node-id="1120:1418"]{opacity:1;transform:none}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
