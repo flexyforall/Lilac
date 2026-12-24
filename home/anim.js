@@ -11,8 +11,8 @@ css.textContent=`
 .held-bar.on{opacity:1;transform:none}
 .held-bar i{position:absolute;left:8.5px;width:12px;height:2px;border-radius:1px;background:rgba(255,255,255,.65)}
 .held-bar i:nth-child(1){top:14px}.held-bar i:nth-child(2){top:21px}.held-bar i:nth-child(3){top:28px}
-@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}45%{opacity:.15;transform:scale(.6)}60%{opacity:1;transform:scale(1.35)}}
-.twk{animation:twinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite;transform-origin:center}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5);filter:none}40%{opacity:.35;transform:scale(.8);filter:none}55%{opacity:1;transform:scale(1.7);filter:brightness(2.2) drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #b3a8ff)}70%{opacity:.9;transform:scale(1.3);filter:brightness(1.6) drop-shadow(0 0 3px #b3a8ff)}}
+.twk{animation:twinkle var(--tw,2.4s) ease-in-out var(--td,0s) infinite;transform-origin:center;mix-blend-mode:normal!important}
 @keyframes lrot{to{transform:rotate(360deg)}}
 @keyframes lbeat{50%{transform:scale(1.25)}}
 @keyframes lflow{from{left:108px;opacity:0}15%{opacity:1}85%{opacity:1}to{left:186px;opacity:0}}
