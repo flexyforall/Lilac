@@ -41,9 +41,9 @@
  const STEP=34.8, DROP=-46, SLAB=17.3;
  // bottom unit of each server, exactly as in the storyboard
  const SL={A:[-77.7,263.8],B:[132.6,141.5],C:[133.2,384.6],D:[343.5,263.4]};
- const START={A:.2,B:1.3,C:2.4,D:7.4};                 // D starts once 003 is repaired (frame 7)
+ const START={A:.2,B:3.9,C:7.6,D:14.1};               // one server at a time: the next starts when the last one passes
  const SHRINK={A:.68,B:.44,C:.23,D:.28};               // shadow sizes in the last frame
- const C0=15.9;                                        // fold starts: about 4 s after the last check
+ const C0=21.4;                                        // fold starts: about 4 s after the last check
  const T=C0+2.8;                                       // loop length
  const tracks=[];
  const track=(el,keys,origin)=>{if(origin)el.style.transformOrigin=origin;tracks.push([el,keys]);};
@@ -67,15 +67,15 @@
  const fchip=add('faultChip',311.19,352.42);
  const life=(k,fault)=>{const t0=START[k],q=parts[k],fold=C0+({B:0,A:.1,D:.2,C:.3})[k];
   // 1. a shadow grows where the server will stand
-  track(feet[k],[[t0,{o:0,s:.15}],[t0+.35,{o:1,s:.4},EO],[t0+.6,{o:1,s:.4}],[t0+1.3,{o:1,s:1},EO],
+  track(feet[k],[[t0,{o:0,s:.15}],[t0+.3,{o:1,s:.4},EO],[t0+.4,{o:1,s:.4}],[t0+.9,{o:1,s:1},EO],
    [fold+1.6,{o:1,s:1}],[fold+2.1,{o:1,s:SHRINK[k]},IO],[fold+2.35,{o:1,s:SHRINK[k]}],[fold+2.5,{o:0,s:SHRINK[k]*.8}]],'50% 50%');
   // 2. a white plate lands on it
-  track(q.slabW,[[t0+.7,{o:0,y:DROP*.6}],[t0+.8,{o:1,y:DROP*.35},'linear'],[t0+1.2,{o:1,y:0},EO],[t0+1.75,{o:1}],[t0+1.9,{o:0}]]);
+  track(q.slabW,[[t0+.5,{o:0,y:DROP*.6}],[t0+.6,{o:1,y:DROP*.35},'linear'],[t0+.95,{o:1,y:0},EO],[t0+1.25,{o:1}],[t0+1.4,{o:0}]]);
   // 3. the plate rises into a white server
-  const u1=t0+2.9,u2=fault?t0+6.6:t0+3.6,done=fault?t0+7.4:t0+4.4;
-  track(q.w,[[t0+1.55,{o:0,sy:.88}],[t0+1.7,{o:1,sy:.9}],[t0+2.1,{o:1,sy:1},EO],[u2+.8,{o:1}],[u2+1.0,{o:0}]],'50% 100%');
+  const u1=t0+2.1,u2=fault?t0+5.6:t0+2.8,done=fault?t0+6.3:t0+3.5;
+  track(q.w,[[t0+1.1,{o:0,sy:.88}],[t0+1.22,{o:1,sy:.9}],[t0+1.55,{o:1,sy:1},EO],[u2+.8,{o:1}],[u2+1.0,{o:0}]],'50% 100%');
   // 4. dots light up on its lid
-  track(q.wd,[[t0+2.2,{o:0}],[t0+2.5,{o:1}]]);
+  track(q.wd,[[t0+1.6,{o:0}],[t0+1.9,{o:1}]]);
   // 5. purple units land on top, each with its own dots
   const drop=t=>[[t,{o:0,y:DROP}],[t+.1,{o:1,y:DROP*.62},'linear'],[t+.6,{o:1,y:0},EO]];
   track(q.p1,[...drop(u1),[fold,{o:1,y:0}],[fold+.45,{o:0,y:STEP},EI]]);
@@ -90,12 +90,12 @@
   track(q.slabP,[[fold+.7,{o:0}],[fold+.95,{o:1}],[fold+1.6,{o:1,y:0}],[fold+1.9,{o:0,y:6},IO]]);
   // the label rides above the stack: plate, white server, +1 unit, +2 units
   const ch=chips[k];const Y0=2*STEP+SLAB;
-  track(ch.el,[[t0+.95,{o:0,y:Y0+8}],[t0+1.3,{o:1,y:Y0},EO],[t0+1.55,{o:1,y:Y0}],[t0+2.1,{o:1,y:2*STEP},EO],
+  track(ch.el,[[t0+.7,{o:0,y:Y0+8}],[t0+1.0,{o:1,y:Y0},EO],[t0+1.1,{o:1,y:Y0}],[t0+1.55,{o:1,y:2*STEP},EO],
    [u1-.25,{o:1,y:2*STEP}],[u1+.2,{o:1,y:STEP},EO],[u2-.25,{o:1,y:STEP}],[u2+.2,{o:1,y:0},EO],[fold-.1,{o:1,y:0}],[fold+.25,{o:0,y:-6},IO]]);
   const P='#6b56eb',G='#c4c4cc',O='#e8622a';const lk=[{offset:0,background:G}];const at=(t,c)=>lk.push({offset:Math.min(1,t/T),background:c});
-  if(fault){at(t0+3.5,G);at(t0+3.7,O);at(t0+5.6,O);at(t0+5.8,G);}at(done+.1,G);at(done+.4,P);at(fold+.2,P);at(fold+.3,G);at(T,G);
+  if(fault){at(t0+2.7,G);at(t0+2.9,O);at(t0+5.0,O);at(t0+5.2,G);}at(done+.1,G);at(done+.4,P);at(fold+.2,P);at(fold+.3,G);at(T,G);
   tracks.push([ch.dot,null,lk]);
-  if(fault){const f0=t0+3.6,f1=t0+5.8; // 003 fails after its first purple unit, the agent repairs it
+  if(fault){const f0=t0+2.8,f1=t0+5.0; // 003 fails after its first purple unit, the agent repairs it
    track(q.o,[[f0,{o:0}],[f0+.45,{o:1},IO],[f1,{o:1}],[f1+.4,{o:0},IO]]);
    track(q.od,[[f0+.2,{o:0}],[f0+.5,{o:1}],[f1,{o:1}],[f1+.3,{o:0}]]);
    track(glow,[[f0,{o:0,s:.85}],[f0+.8,{o:1,s:1},EO],[f1,{o:1,s:1}],[f1+.8,{o:0,s:.9},IO]],'50% 50%');
