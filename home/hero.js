@@ -22,7 +22,8 @@
 .hero-anim .grid{left:0;top:0;width:910px;height:780px;-webkit-mask-image:radial-gradient(ellipse 46% 44% at 44% 41%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 44% at 44% 41%,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
 .hero-anim .chip .dot{position:absolute;left:12.5px;top:12.7px;width:5px;height:5px;border-radius:50%;background:#c4c4cc}
 @keyframes hpulse{0%,100%{opacity:.35}50%{opacity:1}}
-.hero-anim .pulse>img{animation:hpulse 1s ease-in-out infinite}
+.hero-anim .pulse>img,.hero-anim .ldots>img{animation:hpulse 1s ease-in-out infinite}
+.hero-anim .ldots{position:absolute;left:62.9px;top:33.9px;width:70px;height:40px;opacity:0}
 @keyframes hglow{0%,100%{opacity:.75}50%{opacity:1}}
 .hero-anim .breath>img{animation:hglow 1.6s ease-in-out infinite}`;
  document.head.appendChild(css);
@@ -44,7 +45,7 @@
   ks.forEach(([t,p,e])=>push(t,p,e));
   if(frames[frames.length-1].offset<1)push(T,{});
   return el.animate(frames,{duration:T*1000,iterations:Infinity,fill:'both'});};
- const STEP=34.8, DROP=-70;
+ const STEP=34.8, DROP=-48;
  // slots: bottom unit position (top-left of its picture) in scene coords
  const SL={A:[-78.04,263.38],B:[132.8,141.0],C:[132.8,384.5],D:[342.8,263.4]};
  const CHIP={A:'chipA',B:'chipB',C:'chipC',D:'chipD'};
@@ -55,9 +56,11 @@
  // fault props under server 003
  const glow=add('glow',-38.84,227.04,'breath');const out2=add('out2',51.49,370.17),out1=add('out1',115.33,406.75),out3=add('out3',51.48,467.18);
  const cable=add('cable',262.76,491.23),cube=add('cube',401.37,520.18);
+ const u2dots=ps=>ps.map(w=>{const sp=document.createElement('span');sp.className='ldots';const im=new Image();im.alt='';im.src='assets/hero/dotsLoad.svg';im.width=70;im.height=40;sp.appendChild(im);w.appendChild(sp);return sp;});
  order.forEach(k=>{const [x,y]=SL[k];units[k]={w:add('unitW',x,y),p:[0,1,2].map(i=>add('unitP',x,y-i*STEP))};
   if(k==='C')units[k].o=add('orange',x,y-STEP);
-  dots[k]=add('dotsLoad',x+62.9,y+33.9,'pulse');checks[k]=add('check',x+84.3,y-2*STEP+36.65);});
+  // the loading dots live on each unit's own lid, so the unit above covers them like a real lid would
+  dots[k]=u2dots(units[k].p);checks[k]=add('check',x+84.3,y-2*STEP+36.65);});
  const odots=add('orangeDots',SL.C[0]+74.08,SL.C[1]-STEP+40.83,'pulse');
  order.forEach(k=>{const [x,y]=SL[k];const c=add(CHIP[k],x+51.2,y-2*STEP-37.9,'chip','chip');const d=document.createElement('i');d.className='dot';c.appendChild(d);chips[k]={el:c,dot:d};});
  const fchip=add('faultChip',311.19,352.42);
@@ -67,30 +70,30 @@
   // floor spot
   track(feet[k],[[t0,{o:0,s:.7}],[t0+.5,{o:1,s:1},EO],[fold+.9,{o:1,s:1}],[fold+1.5,{o:0,s:.8},IO]],'50% 50%');
   // white server lands
-  track(u.w,[[t0+.15,{o:0,y:DROP}],[t0+.85,{o:1,y:0},EO],[t0+1.6,{o:1}],[t0+2.1,{o:0}]]);
+  track(u.w,[[t0+.15,{o:0,y:DROP}],[t0+.27,{o:1,y:DROP*.62},'linear'],[t0+.85,{o:1,y:0},EO],[t0+1.6,{o:1}],[t0+2.1,{o:0}]]);
   // validation: the bottom unit turns purple over the white one
   const pv=t0+1.3;
   track(u.p[0],[[pv,{o:0}],[pv+.6,{o:1},IO],[fold+.45,{o:1,y:0}],[fold+1.0,{o:0,y:14},EI]]);
   // more units drop on top
   const u2=t0+2.0,u3=fault?t0+5.6:t0+2.6;
-  track(u.p[1],[[u2,{o:0,y:DROP}],[u2+.65,{o:1,y:0},EO],[fold+.1,{o:1,y:0}],[fold+.5,{o:0,y:STEP},EI]]);
-  track(u.p[2],[[u3,{o:0,y:DROP}],[u3+.65,{o:1,y:0},EO],[fold,{o:1,y:0}],[fold+.4,{o:0,y:2*STEP},EI]]);
-  // dots on the lid while the agent works, riding on the top unit
-  const dEnd=u3+.9;
-  track(dots[k],[[pv+.2,{o:0}],[pv+.6,{o:1},IO],[u2+.1,{o:1,y:0}],[u2+.65,{o:1,y:-STEP},EO],
-   ...(fault?[[t0+2.7,{o:1,y:-STEP}],[t0+2.9,{o:0,y:-STEP}],[t0+5.2,{o:0,y:-STEP}],[t0+5.4,{o:1,y:-STEP}]]:[]),
-   [u3+.1,{o:1,y:-STEP}],[u3+.65,{o:1,y:-2*STEP},EO],[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
+  track(u.p[1],[[u2,{o:0,y:DROP}],[u2+.11,{o:1,y:DROP*.62},'linear'],[u2+.65,{o:1,y:0},EO],[fold+.1,{o:1,y:0}],[fold+.5,{o:0,y:STEP},EI]]);
+  track(u.p[2],[[u3,{o:0,y:DROP}],[u3+.11,{o:1,y:DROP*.62},'linear'],[u3+.65,{o:1,y:0},EO],[fold,{o:1,y:0}],[fold+.4,{o:0,y:2*STEP},EI]]);
+  // dots on each unit's lid while the agent works; the unit that lands next covers the ones below
+  const dEnd=u3+.9;const dk=dots[k];
+  track(dk[0],[[pv+.2,{o:0}],[pv+.6,{o:1},IO],[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
+  track(dk[1],[[u2+.5,{o:0}],[u2+.8,{o:1},IO],...(fault?[[t0+2.7,{o:1}],[t0+2.9,{o:0}],[t0+5.2,{o:0}],[t0+5.4,{o:1}]]:[]),[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
+  track(dk[2],[[u3+.5,{o:0}],[u3+.8,{o:1},IO],[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
   // check mark when it passes
   track(checks[k],[[dEnd+.15,{o:0,s:.4}],[dEnd+.6,{o:1,s:1},'cubic-bezier(.34,1.56,.64,1)'],[fold,{o:1,s:1,y:0}],[fold+.4,{o:0,y:2*STEP,s:1},EI]],'50% 50%');
   // label rides above the stack
   const ch=chips[k];
-  track(ch.el,[[t0+.6,{o:0,y:2*STEP+8}],[t0+1.0,{o:1,y:2*STEP},EO],[u2+.1,{o:1,y:2*STEP}],[u2+.65,{o:1,y:STEP},EO],[u3+.1,{o:1,y:STEP}],[u3+.65,{o:1,y:0},EO],[fold-.2,{o:1,y:0}],[fold+.2,{o:0,y:-6},IO]]);
+  track(ch.el,[[t0+.6,{o:0,y:2*STEP+8}],[t0+1.0,{o:1,y:2*STEP},EO],[u2-.25,{o:1,y:2*STEP}],[u2+.2,{o:1,y:STEP},EO],[u3-.25,{o:1,y:STEP}],[u3+.2,{o:1,y:0},EO],[fold-.2,{o:1,y:0}],[fold+.2,{o:0,y:-6},IO]]);
   // label dot: grey while waiting, purple when validated, orange on the fault
-  const P='#6b56eb',G='#c4c4cc',O='#e8622a';const dk=[{offset:0,background:G}];const at=(t,c)=>dk.push({offset:Math.min(1,t/T),background:c});
+  const P='#6b56eb',G='#c4c4cc',O='#e8622a';const lk=[{offset:0,background:G}];const at=(t,c)=>lk.push({offset:Math.min(1,t/T),background:c});
   at(pv,G);at(pv+.4,P);if(fault){at(t0+2.75,P);at(t0+2.95,O);at(t0+5.0,O);at(t0+5.3,P);}at(fold+.2,P);at(fold+.3,G);at(T,G);
-  tracks.push([ch.dot,null,dk]);
+  tracks.push([ch.dot,null,lk]);
   if(fault){const f0=t0+2.8,f1=t0+5.0;
-   track(u.o,[[f0,{o:0}],[f0+.45,{o:1},IO],[f1,{o:1}],[f1+.6,{o:0},IO]]);
+   track(u.o,[[f0,{o:0}],[f0+.45,{o:1},IO],[f1,{o:1}],[f1+.35,{o:0},IO]]);
    track(odots,[[f0+.2,{o:0}],[f0+.5,{o:1}],[f1,{o:1}],[f1+.3,{o:0}]]);
    track(glow,[[f0,{o:0,s:.85}],[f0+.8,{o:1,s:1},EO],[f1,{o:1,s:1}],[f1+.8,{o:0,s:.9},IO]],'50% 50%');
    track(out1,[[f0+.15,{o:0,s:.9}],[f0+.6,{o:1,s:1},EO],[f1,{o:1}],[f1+.5,{o:0}]],'50% 50%');
