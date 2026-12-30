@@ -1,0 +1,33 @@
+<svg width="910" height="780" viewBox="0 0 910 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TEMP hero export">
+<g id="hero-grid" clip-path="url(#clip0_607_15829)">
+<g id="hero-visual">
+<g id="Group 98460">
+<g id="Mask group">
+<mask id="mask0_607_15829" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="20" y="29" width="761" height="563">
+<ellipse id="Ellipse 44" cx="400.43" cy="310.632" rx="380.235" ry="281.249" fill="black"/>
+</mask>
+<g mask="url(#mask0_607_15829)">
+<g id="Group 98338" opacity="0.4">
+<path id="Vector" d="M610.727 230.73L821.307 352.095L610.727 473.46L400.146 352.095L610.727 230.73Z" stroke-width="0.699831" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_2" d="M399.929 109.366L610.509 230.731L399.929 352.095L189.349 230.731L399.929 109.366Z" stroke-width="0.699831" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_3" d="M400.145 109.365L610.726 230.73L400.145 352.095L189.565 230.73L400.145 109.365Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_4" d="M400.146 352.094L610.727 473.459L400.146 594.823L189.566 473.459L400.146 352.094Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_5" d="M610.727 473.46L821.307 594.825L610.727 716.19L400.146 594.825L610.727 473.46Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_6" d="M189.548 473.458L400.128 594.823L189.548 716.188L-21.0322 594.823L189.548 473.458Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_7" d="M189.349 230.729L399.929 352.093L189.349 473.458L-21.2314 352.093L189.349 230.729Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_8" d="M189.349 -11.9922L399.929 109.373L189.349 230.738L-21.2314 109.373L189.349 -11.9922Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+<path id="Vector_9" d="M610.778 -11.9922L821.358 109.373L610.778 230.738L400.198 109.373L610.778 -11.9922Z" stroke-width="0.651557" stroke-linecap="round" stroke-linejoin="round" stroke="#9F9F9F"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_607_15829">
+<rect width="910" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>
