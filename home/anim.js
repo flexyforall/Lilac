@@ -221,15 +221,29 @@ if(!reduce)document.querySelectorAll('.lines-svg').forEach(svg=>{const NS='http:
    e.setAttribute('stroke','#fff');e.setAttribute('stroke-opacity',Math.pow(1-k/12,1.6).toFixed(3));e.style.animationDuration=t;e.style.animationDelay=del;g.appendChild(e);}});
  svg.appendChild(g);});
 
-// ---------- footer mark: pixels fill the logo in four hard steps (Figma storyboard C. Pixels) ----------
-(()=>{const px=q('I1117:3754;1117:3309'),lg=q('I1117:3754;1117:3317');if(!px||!lg)return;const pi=px.querySelector('img'),li=lg.querySelector('img');
+// ---------- footer mark: pixels fill the logo (Figma storyboard C. Pixels), each step cross-fades into the next ----------
+(()=>{const px=q('I1117:3754;1117:3309'),lg=q('I1117:3754;1117:3317');if(!px||!lg)return;
  const A='assets/',F=[[null,'7af36005b653d64d'],['8947af71f8665a30','f1b7cf61949a9ee2'],['a1a0d833b7c46177','fff42ad56f52e44e'],['2e3f956d9fba5f81','fff42ad56f52e44e'],['dc0ea041b27cd591','72dc264414678921']];
  F.flat().filter(Boolean).forEach(n=>{const i=new Image();i.src=A+n+'.svg';});
- const show=k=>{const [p,l]=F[k];pi.style.visibility=p?'':'hidden';if(p)pi.src=A+p+'.svg';li.src=A+l+'.svg';};
+ const FADE=520;
+ // two stacked images per layer: the new step fades in over the old one
+ // two stacked images per layer. Filling up: the new step fades in on top. Draining: the old step fades out on top.
+ const EASE=`${FADE}ms cubic-bezier(.45,0,.55,1)`;
+ const layer=box=>{const a=box.querySelector('img'),b=a.cloneNode();box.appendChild(b);b.style.opacity=0;
+  let top=a,cur,tm=0;
+  return (src,up)=>{if(src===cur)return;cur=src;clearTimeout(tm);const nx=top===a?b:a,old=top;
+   [a,b].forEach(e=>e.style.transition='none');
+   if(!src){old.style.transition='opacity '+EASE;old.style.opacity=0;return;}
+   nx.src=A+src+'.svg';
+   if(up||old.style.opacity==='0'){nx.style.opacity=0;nx.style.zIndex=2;old.style.zIndex=1;void nx.offsetWidth;nx.style.transition='opacity '+EASE;nx.style.opacity=1;tm=setTimeout(()=>{old.style.opacity=0;},FADE);}
+   else{nx.style.opacity=1;nx.style.zIndex=1;old.style.zIndex=2;void old.offsetWidth;old.style.transition='opacity '+EASE;old.style.opacity=0;}
+   top=nx;};};
+ const P=layer(px),L=layer(lg);
+ let last=0;const show=k=>{const [p,l]=F[k];const up=k>=last;last=k;P(p,up);L(l,up);};
  if(reduce){show(4);return;}
- // loops while the footer is on screen: fill up in four steps, hold, drain back down, rest, again
- const SEQ=[0,1,2,3,4,4,4,4,4,4,4,4,3,2,1,0,0,0,0];let i=0,timer=null;
- const tick=()=>{show(SEQ[i]);i=(i+1)%SEQ.length;timer=setTimeout(tick,250);};
+ // loops while the footer is on screen: fill up step by step, hold, drain back down, rest, again
+ const SEQ=[[0,700],[1,480],[2,480],[3,480],[4,2600],[3,480],[2,480],[1,480],[0,1600]];let i=0,timer=null;
+ const tick=()=>{const [k,ms]=SEQ[i];show(k);i=(i+1)%SEQ.length;timer=setTimeout(tick,ms);};
  show(0);new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!timer)tick();}else{clearTimeout(timer);timer=null;}},{threshold:.5}).observe(px);})();
 
 // ---------- proof card: the cubes behind the report drift at their own depth (scroll + cursor parallax, slow float) ----------
