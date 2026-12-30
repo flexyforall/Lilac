@@ -93,12 +93,14 @@
    else track(q.w[i],[[t,{o:0,y:DROP}],[t+.1,{o:1,y:DROP*.62},'linear'],[t+.6,{o:1,y:0},EO],[t+1.4,{o:1}],[t+1.5,{o:0}]]);
    // 2. it turns purple (the purple block sits exactly over the grey one)
    const sink=i===0?{o:0,y:14}:{o:0,y:i*STEP};
-   track(q.p[i],[[t+GREY,{o:0}],[t+GREY+.4,{o:1},IO],[fold+(i===0?.75:0),{o:1,y:0}],[fold+(i===0?.95:.45),sink,i===0?IO:EI]]);}
+   track(q.p[i],i===0?[[t+GREY,{o:0}],[t+GREY+.4,{o:1},IO],[fold+.75,{o:1,y:0}],[fold+.95,sink,IO]]:[[t+GREY,{o:0}],[t+GREY+.4,{o:1},IO],[fold,{o:1,y:0}],[fold+.45,{o:1,y:i*STEP},EI],[fold+.47,{o:0,y:i*STEP}]]);}
   // 3. the dots on each block fill up, left to right
   fillTrack(q.d[0],[[b[0]+FILL0,0,16,FULL,FILLD]]);
   if(!fault)fillTrack(q.d[1],[[b[1]+FILL0,0,16,FULL,FILLD]]);
   else fillTrack(q.d[1],[[b[1]+FILL0,0,9,FULL,.5],[faultAt-.35,9,10,ERR,.05],[fixAt+.2,0,16,EMPTY,.01],[fixAt+.35,0,16,FULL,.9]]);
   fillTrack(q.d[2],[[b[2]+FILL0,0,16,FULL,FILLD]]);
+  // before the fold the dots of the lower blocks go out, so nothing shows through while the stack sinks
+  for(let i=0;i<2;i++){const box=q.d[i][0].closest('.ldots');const o=x=>Math.min(1,Math.max(0,x/T));tracks.push([box,null,[{offset:0,opacity:1},{offset:o(fold-.35),opacity:1},{offset:o(fold-.05),opacity:0},{offset:o(T-.05),opacity:0},{offset:1,opacity:1}]]);}
   // 4. only then the check appears, in place of the top block's dots
   const top=q.d[2][0].closest('.ldots');tracks.push([top,null,[{offset:0,opacity:1},{offset:Math.min(1,done/T),opacity:1},{offset:Math.min(1,(done+.25)/T),opacity:0},{offset:Math.min(1,(T-.05)/T),opacity:0},{offset:1,opacity:1}]]);
   track(q.ck,[[done,{o:0,s:.4}],[done+.4,{o:1,s:1},POP],[fold,{o:1,s:1,y:0}],[fold+.45,{o:1,s:1,y:2*STEP},EO],
