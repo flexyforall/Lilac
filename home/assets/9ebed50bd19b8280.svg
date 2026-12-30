@@ -25,8 +25,8 @@
 </filter>
 <linearGradient id="paint0_linear_0_1250" x1="0.553561" y1="46.7776" x2="67.557" y2="46.7776" gradientUnits="userSpaceOnUse">
 <stop stop-color="#EF6C34"/>
-<stop offset="0.466713" stop-color="#EF6C34"/>
-<stop offset="0.533287" stop-color="#C84D1A"/>
+<stop offset="0.47" stop-color="#EF6C34"/>
+<stop offset="0.53" stop-color="#C84D1A"/>
 <stop offset="1" stop-color="#C84D1A"/>
 </linearGradient>
 <linearGradient id="paint1_linear_0_1250" x1="34.0549" y1="34.958" x2="34.0549" y2="73.6687" gradientUnits="userSpaceOnUse">

@@ -7,8 +7,8 @@
 <defs>
 <linearGradient id="paint0_linear_0_1326" x1="0.331161" y1="29.9186" x2="43.2319" y2="29.9186" gradientUnits="userSpaceOnUse">
 <stop stop-color="#F4F4F7"/>
-<stop offset="0.468296" stop-color="#F4F4F7"/>
-<stop offset="0.531704" stop-color="#DCDCE3"/>
+<stop offset="0.47" stop-color="#F4F4F7"/>
+<stop offset="0.53" stop-color="#DCDCE3"/>
 <stop offset="1" stop-color="#DCDCE3"/>
 </linearGradient>
 <linearGradient id="paint1_linear_0_1326" x1="21.7725" y1="26.7533" x2="21.7725" y2="42.5521" gradientUnits="userSpaceOnUse">

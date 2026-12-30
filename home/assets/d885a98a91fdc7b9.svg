@@ -3,8 +3,8 @@
 <defs>
 <linearGradient id="paint0_linear_0_1570" x1="0.29" y1="8.2911" x2="19.9694" y2="8.2911" gradientUnits="userSpaceOnUse">
 <stop stop-color="#ECECF0"/>
-<stop offset="0.417404" stop-color="#ECECF0"/>
-<stop offset="0.58245" stop-color="#DCDCE2"/>
+<stop offset="0.47" stop-color="#ECECF0"/>
+<stop offset="0.53" stop-color="#DCDCE2"/>
 <stop offset="1" stop-color="#DCDCE2"/>
 </linearGradient>
 </defs>
