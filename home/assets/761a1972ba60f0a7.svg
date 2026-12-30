@@ -1,27 +1,36 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="43.5498" height="47.4567" viewBox="0 0 43.5498 47.4567" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M42.379 13.8936C42.9514 13.5677 43.2297 13.1384 43.2297 12.7011V34.7398C43.2297 35.1691 42.9435 35.5984 42.379 35.9323L23.8385 46.6416C22.7016 47.3015 20.8571 47.3015 19.7202 46.6416L1.17966 35.9323C0.60723 35.6064 0.328964 35.177 0.328964 34.7398V12.7011C0.328964 13.1304 0.61518 13.5597 1.17966 13.8857L19.7202 24.595C20.8571 25.2549 22.7016 25.2549 23.8385 24.595L42.379 13.8936Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_935)" stroke-width="0.640277" stroke-linejoin="round" stroke="#CBCBD3"/>
-<path id="Vector_2" d="M19.7134 22.8456L1.1729 33.5548C0.035982 34.2147 0.035982 35.2801 1.1729 35.932L19.7134 46.6413C20.8503 47.3012 22.6948 47.3012 23.8317 46.6413L42.3722 35.932C43.5091 35.2721 43.5091 34.2068 42.3722 33.5548L23.8317 22.8456C22.6948 22.1857 20.8503 22.1857 19.7134 22.8456Z" fill="url(#paint1_linear_0_935)" stroke-width="0.640277" stroke="url(#paint2_linear_0_935)"/>
-<path id="Vector_3" d="M19.7133 0.815055L1.17283 11.5243C0.0359091 12.1842 0.0359091 13.2496 1.17283 13.9015L19.7133 24.6108C20.8502 25.2707 22.6947 25.2707 23.8317 24.6108L42.3721 13.9015C43.5091 13.2416 43.5091 12.1763 42.3721 11.5243L23.8317 0.815055C22.6947 0.155166 20.8502 0.155166 19.7133 0.815055Z" fill="url(#paint3_linear_0_935)" stroke-width="0.640277" stroke="#CBCBD3"/>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" overflow="visible" style="display: block;" width="43.5498" height="47.4567" viewBox="0 0 43.5498 47.4567" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(-1219.681 -219.677)"><g id="TMP 1695:3729">
+<path id="cube body_11" d="M1262.06 233.571C1262.63 233.246 1262.91 232.816 1262.91 232.379V254.418C1262.91 254.847 1262.62 255.276 1262.06 255.61L1243.52 266.319C1242.38 266.979 1240.54 266.979 1239.4 266.319L1220.86 255.61C1220.29 255.284 1220.01 254.855 1220.01 254.418V232.379C1220.01 232.808 1220.29 233.238 1220.86 233.564L1239.4 244.273C1240.54 244.933 1242.38 244.933 1243.52 244.273L1262.06 233.571Z" fill-rule="evenodd" clip-rule="evenodd" fill="#CBCBD3" stroke-width="0.640277" stroke-linejoin="round" stroke="#CBCBD3" />
+<g id="cube left face_11">
+<use xlink:href="#stroke64_607_15829" fill="#F4F4F7" />
+<mask id="stroke65_607_15829" fill="white">
+<use xlink:href="#stroke64_607_15829" />
+</mask>
+<path d="M1220.52 234.966C1220.52 233.25 1221.25 232.833 1222.72 233.715L1238.99 243.461C1240.46 244.343 1241.2 245.643 1241.2 247.359V264.782C1241.2 266.498 1240.46 266.915 1238.99 266.033L1222.72 256.287C1221.25 255.405 1220.52 254.106 1220.52 252.39V234.966Z" stroke="#CBCBD3" mask="url(#stroke65_607_15829)" />
 </g>
-<defs>
-<linearGradient id="paint0_linear_0_935" x1="0.328964" y1="29.9188" x2="43.2297" y2="29.9188" gradientUnits="userSpaceOnUse">
-<stop stop-color="#F4F4F7"/>
-<stop offset="0.47" stop-color="#F4F4F7"/>
-<stop offset="0.53" stop-color="#DCDCE3"/>
-<stop offset="1" stop-color="#DCDCE3"/>
+<g id="cube right face_11">
+<use xlink:href="#stroke66_607_15829" fill="#DCDCE3" />
+<mask id="stroke67_607_15829" fill="white">
+<use xlink:href="#stroke66_607_15829" />
+</mask>
+<path d="M1241.71 247.359C1241.71 245.643 1242.45 244.343 1243.92 243.461L1260.18 233.715C1261.65 232.833 1262.39 233.25 1262.39 234.966V252.39C1262.39 254.106 1261.65 255.405 1260.18 256.287L1243.92 266.033C1242.45 266.915 1241.71 266.498 1241.71 264.782V247.359Z" stroke="#CBCBD3" mask="url(#stroke67_607_15829)" />
+</g>
+<path id="Vector_21" d="M1239.39 242.526L1220.85 253.235C1219.72 253.895 1219.72 254.961 1220.85 255.613L1239.39 266.322C1240.53 266.982 1242.37 266.982 1243.51 266.322L1262.05 255.613C1263.19 254.953 1263.19 253.887 1262.05 253.235L1243.51 242.526C1242.37 241.866 1240.53 241.866 1239.39 242.526Z" fill="url(#paint29_linear_607_15829)" stroke-width="0.640277" stroke="url(#paint30_linear_607_15829)" />
+<path id="Vector_22" d="M1239.39 220.495L1220.85 231.204C1219.72 231.864 1219.72 232.929 1220.85 233.581L1239.39 244.291C1240.53 244.951 1242.37 244.951 1243.51 244.291L1262.05 233.581C1263.19 232.921 1263.19 231.856 1262.05 231.204L1243.51 220.495C1242.37 219.835 1240.53 219.835 1239.39 220.495Z" fill="url(#paint31_linear_607_15829)" stroke-width="0.640277" stroke="#CBCBD3" />
+</g>
+</g><defs><linearGradient id="paint29_linear_607_15829" x1="1241.45" y1="246.434" x2="1241.45" y2="262.233" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A7AF1" stop-opacity="0" />
+<stop offset="1" stop-color="#8A7AF1" stop-opacity="0.2" />
 </linearGradient>
-<linearGradient id="paint1_linear_0_935" x1="21.7726" y1="26.7535" x2="21.7726" y2="42.5523" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8A7AF1" stop-opacity="0"/>
-<stop offset="1" stop-color="#8A7AF1" stop-opacity="0.2"/>
+<linearGradient id="paint30_linear_607_15829" x1="1241.45" y1="242.031" x2="1241.45" y2="266.817" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CBCBD3" stop-opacity="0.1" />
+<stop offset="1" stop-color="#CBCBD3" />
 </linearGradient>
-<linearGradient id="paint2_linear_0_935" x1="21.7726" y1="22.3506" x2="21.7726" y2="47.1362" gradientUnits="userSpaceOnUse">
-<stop stop-color="#CBCBD3" stop-opacity="0.1"/>
-<stop offset="1" stop-color="#CBCBD3"/>
+<linearGradient id="paint31_linear_607_15829" x1="1220" y1="232.393" x2="1262.9" y2="232.393" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" />
+<stop offset="1" stop-color="#F1F1F4" />
 </linearGradient>
-<linearGradient id="paint3_linear_0_935" x1="0.320138" y1="12.7129" x2="43.2248" y2="12.7129" gradientUnits="userSpaceOnUse">
-<stop stop-color="white"/>
-<stop offset="1" stop-color="#F1F1F4"/>
-</linearGradient>
+<path id="stroke64_607_15829" d="M1220.52 234.966C1220.52 233.25 1221.25 232.833 1222.72 233.715L1238.99 243.461C1240.46 244.343 1241.2 245.643 1241.2 247.359V264.782C1241.2 266.498 1240.46 266.915 1238.99 266.033L1222.72 256.287C1221.25 255.405 1220.52 254.106 1220.52 252.39V234.966Z" />
+<path id="stroke66_607_15829" d="M1241.71 247.359C1241.71 245.643 1242.45 244.343 1243.92 243.461L1260.18 233.715C1261.65 232.833 1262.39 233.25 1262.39 234.966V252.39C1262.39 254.106 1261.65 255.405 1260.18 256.287L1243.92 266.033C1242.45 266.915 1241.71 266.498 1241.71 264.782V247.359Z" />
 </defs>
 </svg>
