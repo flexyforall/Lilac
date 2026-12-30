@@ -1,8 +1,10 @@
-// ---------- hero: a fleet comes online (Figma section "animation 2") ----------
-// The scene is rebuilt from the storyboard's own parts: each server lands on its spot, turns purple while
-// the agent validates it, gets its next units stacked on top and a check when it passes. Server 003 fails,
-// glows orange, the agent repairs it, then it finishes like the others. The finished fleet holds a few
-// seconds (client note), then the stacks fold back down and the loop starts again.
+// ---------- hero: a fleet comes online (Figma section "animation 2", 12 frames) ----------
+// Built from the storyboard's own parts and following its frames, one server after another:
+//  shadow grows on the floor -> a white plate lands -> it rises into a white server -> dots light up on its lid
+//  -> a purple unit (with its dots) lands on top -> another one -> the base turns purple -> a check replaces the dots.
+// Server 003 fails after its first purple unit (orange, glow, the agent's cube), gets repaired, then finishes.
+// Server 004 starts after the repair. The finished fleet holds (client note), then folds back:
+//  stacks sink into one unit -> flatten into plates -> only shadows are left -> the loop starts again.
 (()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const MOB=matchMedia('(max-width:767px)').matches;
@@ -23,78 +25,79 @@
 .hero-anim .chip .dot{position:absolute;left:12.5px;top:12.7px;width:5px;height:5px;border-radius:50%;background:#c4c4cc}
 @keyframes hpulse{0%,100%{opacity:.35}50%{opacity:1}}
 .hero-anim .pulse>img,.hero-anim .ldots>img{animation:hpulse 1s ease-in-out infinite}
-.hero-anim .ldots{position:absolute;left:62.9px;top:33.9px;width:70px;height:40px;opacity:0}
+.hero-anim .ldots{position:absolute;left:62.9px;top:33.9px;width:70px;height:40px}
 @keyframes hglow{0%,100%{opacity:.75}50%{opacity:1}}
 .hero-anim .breath>img{animation:hglow 1.6s ease-in-out infinite}`;
  document.head.appendChild(css);
- const SZ={unitW:[196,144],unitP:[196,144],orange:[196,179],check:[27,28],dotsLoad:[70,40],orangeDots:[48,28],foot:[221,127],
+ const SZ={unitW:[196,144],unitP:[196,144],slabW:[196,127],slabP:[196,127],orange:[196,179],check:[27,28],dotsLoad:[70,40],orangeDots:[48,28],foot:[221,127],
   out1:[231,134],out2:[358,207],out3:[358,110],glow:[539,426],cable:[171,99],cube:[89,94],faultChip:[117,31],chip:[93,31]};
  const add=(src,x,y,cls,key)=>{const d=document.createElement('div');if(cls)d.className=cls;const im=new Image();im.alt='';im.decoding='async';im.src='assets/hero/'+src+'.svg';
   const [w,h]=SZ[key||src];im.width=w;im.height=h;d.appendChild(im);d.style.left=(x+OX).toFixed(2)+'px';d.style.top=y.toFixed(2)+'px';d.style.width=w+'px';d.style.height=h+'px';
   d.style.opacity=0;box.appendChild(d);return d;};
+ const lidDots=w=>{const sp=document.createElement('span');sp.className='ldots';const im=new Image();im.alt='';im.src='assets/hero/dotsLoad.svg';im.width=70;im.height=40;sp.appendChild(im);w.appendChild(sp);return sp;};
  const grid=new Image();grid.className='grid';grid.alt='';grid.src='assets/hero-grid.svg';box.appendChild(grid);
  // ---- timeline ----
- const T=15.5; // seconds per loop
- const EO='cubic-bezier(.16,.84,.3,1)',IO='cubic-bezier(.65,0,.35,1)',EI='cubic-bezier(.55,0,.75,.2)';
+ const EO='cubic-bezier(.16,.84,.3,1)',IO='cubic-bezier(.65,0,.35,1)',EI='cubic-bezier(.55,0,.75,.2)',POP='cubic-bezier(.34,1.56,.64,1)';
+ const STEP=34.8, DROP=-46, SLAB=17.3;
+ // bottom unit of each server, exactly as in the storyboard
+ const SL={A:[-77.7,263.8],B:[132.6,141.5],C:[133.2,384.6],D:[343.5,263.4]};
+ const START={A:.2,B:1.3,C:2.4,D:7.4};                 // D starts once 003 is repaired (frame 7)
+ const SHRINK={A:.68,B:.44,C:.23,D:.28};               // shadow sizes in the last frame
+ const C0=15.9;                                        // fold starts: about 4 s after the last check
+ const T=C0+2.8;                                       // loop length
  const tracks=[];
- // keys: [t, {o, y, x, s, c}, easing of the segment that starts at this key]
  const track=(el,keys,origin)=>{if(origin)el.style.transformOrigin=origin;tracks.push([el,keys]);};
- const build=([el,keys])=>{const ks=[...keys].sort((a,b)=>a[0]-b[0]);const st={o:0,y:0,x:0,s:1};
-  const frames=[];const push=(t,p,e)=>{Object.assign(st,p);const f={offset:Math.min(1,Math.max(0,t/T)),opacity:st.o,transform:`translate(${st.x}px,${st.y}px) scale(${st.s})`,easing:e||IO};if(st.c!==undefined)f.clipPath=st.c;frames.push(f);};
-  if(ks[0][0]>0)push(0,{...ks[0][1]});
-  ks.forEach(([t,p,e])=>push(t,p,e));
-  if(frames[frames.length-1].offset<1)push(T,{});
+ const build=([el,keys])=>{const ks=[...keys].sort((a,b)=>a[0]-b[0]);const st={o:0,y:0,x:0,s:1,sy:1};const frames=[];
+  const push=(t,p,e)=>{Object.assign(st,p);const f={offset:Math.min(1,Math.max(0,t/T)),opacity:st.o,transform:`translate(${st.x}px,${st.y}px) scale(${st.s},${st.s*st.sy})`,easing:e||IO};if(st.c!==undefined)f.clipPath=st.c;frames.push(f);};
+  if(ks[0][0]>0)push(0,{...ks[0][1]});ks.forEach(([t,p,e])=>push(t,p,e));if(frames[frames.length-1].offset<1)push(T,{});
   return el.animate(frames,{duration:T*1000,iterations:Infinity,fill:'both'});};
- const STEP=34.8, DROP=-48;
- // slots: bottom unit position (top-left of its picture) in scene coords
- const SL={A:[-78.04,263.38],B:[132.8,141.0],C:[132.8,384.5],D:[342.8,263.4]};
- const CHIP={A:'chipA',B:'chipB',C:'chipC',D:'chipD'};
- const units={},checks={},chips={},dots={},feet={};
- // draw order: back row first so front servers overlap the ones behind
- const order=['B','A','D','C'];
- order.forEach(k=>{const [x,y]=SL[k];feet[k]=add('foot',x-12.57,y+25.29);});
- // fault props under server 003
- const glow=add('glow',-38.84,227.04,'breath');const out2=add('out2',51.49,370.17),out1=add('out1',115.33,406.75),out3=add('out3',51.48,467.18);
+ const order=['B','A','D','C']; // back row first
+ const feet={},parts={},chips={};
+ order.forEach(k=>{const [x,y]=SL[k];feet[k]=add('foot',x-12.9,y+24.9);});
+ const glow=add('glow',-38.84,227.04,'breath'),out2=add('out2',51.49,370.17),out1=add('out1',115.33,406.75),out3=add('out3',51.48,467.18);
  const cable=add('cable',262.76,491.23),cube=add('cube',401.37,520.18);
- const u2dots=ps=>ps.map(w=>{const sp=document.createElement('span');sp.className='ldots';const im=new Image();im.alt='';im.src='assets/hero/dotsLoad.svg';im.width=70;im.height=40;sp.appendChild(im);w.appendChild(sp);return sp;});
- order.forEach(k=>{const [x,y]=SL[k];units[k]={w:add('unitW',x,y),p:[0,1,2].map(i=>add('unitP',x,y-i*STEP))};
-  if(k==='C')units[k].o=add('orange',x,y-STEP);
-  // the loading dots live on each unit's own lid, so the unit above covers them like a real lid would
-  dots[k]=u2dots(units[k].p);checks[k]=add('check',x+84.3,y-2*STEP+36.65);});
- const odots=add('orangeDots',SL.C[0]+74.08,SL.C[1]-STEP+40.83,'pulse');
- order.forEach(k=>{const [x,y]=SL[k];const c=add(CHIP[k],x+51.2,y-2*STEP-37.9,'chip','chip');const d=document.createElement('i');d.className='dot';c.appendChild(d);chips[k]={el:c,dot:d};});
+ order.forEach(k=>{const [x,y]=SL[k];const q={};
+  q.slabW=add('slabW',x+.1,y+SLAB);q.w=add('unitW',x,y);q.wd=lidDots(q.w);
+  q.p0=add('unitP',x,y);q.slabP=add('slabP',x+.1,y+SLAB);
+  q.p1=add('unitP',x,y-STEP);q.d1=lidDots(q.p1);
+  if(k==='C'){q.o=add('orange',x,y-STEP);q.od=add('orangeDots',x+74.08,y-STEP+40.83,'pulse');}
+  q.p2=add('unitP',x,y-2*STEP);q.d2=lidDots(q.p2);
+  q.ck=add('check',x+84.2,y-2*STEP+36.3);parts[k]=q;});
+ order.forEach(k=>{const [x,y]=SL[k];const c=add('chip'+k,x+51.2,y-2*STEP-37.9,'chip','chip');const d=document.createElement('i');d.className='dot';c.appendChild(d);chips[k]={el:c,dot:d};});
  const fchip=add('faultChip',311.19,352.42);
- // collapse timing shared by all
- const C0=12.4;
- const life=(k,t0,fault)=>{const u=units[k];const fold=C0+({B:0,A:.12,D:.24,C:.36})[k];
-  // floor spot
-  track(feet[k],[[t0,{o:0,s:.7}],[t0+.5,{o:1,s:1},EO],[fold+.9,{o:1,s:1}],[fold+1.5,{o:0,s:.8},IO]],'50% 50%');
-  // white server lands
-  track(u.w,[[t0+.15,{o:0,y:DROP}],[t0+.27,{o:1,y:DROP*.62},'linear'],[t0+.85,{o:1,y:0},EO],[t0+1.6,{o:1}],[t0+2.1,{o:0}]]);
-  // validation: the bottom unit turns purple over the white one
-  const pv=t0+1.3;
-  track(u.p[0],[[pv,{o:0}],[pv+.6,{o:1},IO],[fold+.45,{o:1,y:0}],[fold+1.0,{o:0,y:14},EI]]);
-  // more units drop on top
-  const u2=t0+2.0,u3=fault?t0+5.6:t0+2.6;
-  track(u.p[1],[[u2,{o:0,y:DROP}],[u2+.11,{o:1,y:DROP*.62},'linear'],[u2+.65,{o:1,y:0},EO],[fold+.1,{o:1,y:0}],[fold+.5,{o:0,y:STEP},EI]]);
-  track(u.p[2],[[u3,{o:0,y:DROP}],[u3+.11,{o:1,y:DROP*.62},'linear'],[u3+.65,{o:1,y:0},EO],[fold,{o:1,y:0}],[fold+.4,{o:0,y:2*STEP},EI]]);
-  // dots on each unit's lid while the agent works; the unit that lands next covers the ones below
-  const dEnd=u3+.9;const dk=dots[k];
-  track(dk[0],[[pv+.2,{o:0}],[pv+.6,{o:1},IO],[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
-  track(dk[1],[[u2+.5,{o:0}],[u2+.8,{o:1},IO],...(fault?[[t0+2.7,{o:1}],[t0+2.9,{o:0}],[t0+5.2,{o:0}],[t0+5.4,{o:1}]]:[]),[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
-  track(dk[2],[[u3+.5,{o:0}],[u3+.8,{o:1},IO],[dEnd,{o:1}],[dEnd+.3,{o:0}]]);
-  // check mark when it passes
-  track(checks[k],[[dEnd+.15,{o:0,s:.4}],[dEnd+.6,{o:1,s:1},'cubic-bezier(.34,1.56,.64,1)'],[fold,{o:1,s:1,y:0}],[fold+.4,{o:0,y:2*STEP,s:1},EI]],'50% 50%');
-  // label rides above the stack
-  const ch=chips[k];
-  track(ch.el,[[t0+.6,{o:0,y:2*STEP+8}],[t0+1.0,{o:1,y:2*STEP},EO],[u2-.25,{o:1,y:2*STEP}],[u2+.2,{o:1,y:STEP},EO],[u3-.25,{o:1,y:STEP}],[u3+.2,{o:1,y:0},EO],[fold-.2,{o:1,y:0}],[fold+.2,{o:0,y:-6},IO]]);
-  // label dot: grey while waiting, purple when validated, orange on the fault
+ const life=(k,fault)=>{const t0=START[k],q=parts[k],fold=C0+({B:0,A:.1,D:.2,C:.3})[k];
+  // 1. a shadow grows where the server will stand
+  track(feet[k],[[t0,{o:0,s:.15}],[t0+.35,{o:1,s:.4},EO],[t0+.6,{o:1,s:.4}],[t0+1.3,{o:1,s:1},EO],
+   [fold+1.6,{o:1,s:1}],[fold+2.1,{o:1,s:SHRINK[k]},IO],[fold+2.35,{o:1,s:SHRINK[k]}],[fold+2.5,{o:0,s:SHRINK[k]*.8}]],'50% 50%');
+  // 2. a white plate lands on it
+  track(q.slabW,[[t0+.7,{o:0,y:DROP*.6}],[t0+.8,{o:1,y:DROP*.35},'linear'],[t0+1.2,{o:1,y:0},EO],[t0+1.75,{o:1}],[t0+1.9,{o:0}]]);
+  // 3. the plate rises into a white server
+  const u1=t0+2.9,u2=fault?t0+6.6:t0+3.6,done=fault?t0+7.4:t0+4.4;
+  track(q.w,[[t0+1.55,{o:0,sy:.88}],[t0+1.7,{o:1,sy:.9}],[t0+2.1,{o:1,sy:1},EO],[u2+.8,{o:1}],[u2+1.0,{o:0}]],'50% 100%');
+  // 4. dots light up on its lid
+  track(q.wd,[[t0+2.2,{o:0}],[t0+2.5,{o:1}]]);
+  // 5. purple units land on top, each with its own dots
+  const drop=t=>[[t,{o:0,y:DROP}],[t+.1,{o:1,y:DROP*.62},'linear'],[t+.6,{o:1,y:0},EO]];
+  track(q.p1,[...drop(u1),[fold,{o:1,y:0}],[fold+.45,{o:0,y:STEP},EI]]);
+  track(q.p2,[...drop(u2),[fold,{o:1,y:0}],[fold+.45,{o:0,y:2*STEP},EI]]);
+  // the base turns purple as the stack completes
+  track(q.p0,[[u2+.35,{o:0}],[u2+.8,{o:1},IO],[fold+.75,{o:1}],[fold+.95,{o:0}]]);
+  // 6. a check replaces the dots on top
+  track(q.d2,[[0,{o:1}],[done,{o:1}],[done+.25,{o:0}],[T-.05,{o:0}],[T,{o:1}]]);
+  track(q.ck,[[done+.1,{o:0,s:.4}],[done+.5,{o:1,s:1},POP],[fold,{o:1,s:1,y:0}],[fold+.45,{o:1,s:1,y:2*STEP},EO],
+   [fold+.75,{o:1,y:2*STEP}],[fold+1.0,{o:1,y:2*STEP+SLAB},EO],[fold+1.6,{o:1,y:2*STEP+SLAB}],[fold+1.9,{o:0,y:2*STEP+SLAB}]],'50% 50%');
+  // fold: the single unit flattens into a plate, then only the shadow is left
+  track(q.slabP,[[fold+.7,{o:0}],[fold+.95,{o:1}],[fold+1.6,{o:1,y:0}],[fold+1.9,{o:0,y:6},IO]]);
+  // the label rides above the stack: plate, white server, +1 unit, +2 units
+  const ch=chips[k];const Y0=2*STEP+SLAB;
+  track(ch.el,[[t0+.95,{o:0,y:Y0+8}],[t0+1.3,{o:1,y:Y0},EO],[t0+1.55,{o:1,y:Y0}],[t0+2.1,{o:1,y:2*STEP},EO],
+   [u1-.25,{o:1,y:2*STEP}],[u1+.2,{o:1,y:STEP},EO],[u2-.25,{o:1,y:STEP}],[u2+.2,{o:1,y:0},EO],[fold-.1,{o:1,y:0}],[fold+.25,{o:0,y:-6},IO]]);
   const P='#6b56eb',G='#c4c4cc',O='#e8622a';const lk=[{offset:0,background:G}];const at=(t,c)=>lk.push({offset:Math.min(1,t/T),background:c});
-  at(pv,G);at(pv+.4,P);if(fault){at(t0+2.75,P);at(t0+2.95,O);at(t0+5.0,O);at(t0+5.3,P);}at(fold+.2,P);at(fold+.3,G);at(T,G);
+  if(fault){at(t0+3.5,G);at(t0+3.7,O);at(t0+5.6,O);at(t0+5.8,G);}at(done+.1,G);at(done+.4,P);at(fold+.2,P);at(fold+.3,G);at(T,G);
   tracks.push([ch.dot,null,lk]);
-  if(fault){const f0=t0+2.8,f1=t0+5.0;
-   track(u.o,[[f0,{o:0}],[f0+.45,{o:1},IO],[f1,{o:1}],[f1+.35,{o:0},IO]]);
-   track(odots,[[f0+.2,{o:0}],[f0+.5,{o:1}],[f1,{o:1}],[f1+.3,{o:0}]]);
+  if(fault){const f0=t0+3.6,f1=t0+5.8; // 003 fails after its first purple unit, the agent repairs it
+   track(q.o,[[f0,{o:0}],[f0+.45,{o:1},IO],[f1,{o:1}],[f1+.4,{o:0},IO]]);
+   track(q.od,[[f0+.2,{o:0}],[f0+.5,{o:1}],[f1,{o:1}],[f1+.3,{o:0}]]);
    track(glow,[[f0,{o:0,s:.85}],[f0+.8,{o:1,s:1},EO],[f1,{o:1,s:1}],[f1+.8,{o:0,s:.9},IO]],'50% 50%');
    track(out1,[[f0+.15,{o:0,s:.9}],[f0+.6,{o:1,s:1},EO],[f1,{o:1}],[f1+.5,{o:0}]],'50% 50%');
    track(out2,[[f0+.3,{o:0,s:.92}],[f0+.8,{o:1,s:1},EO],[f1,{o:1}],[f1+.5,{o:0}]],'50% 50%');
@@ -103,10 +106,10 @@
    track(cube,[[f0+.9,{o:0,x:24,y:14}],[f0+1.5,{o:1,x:0,y:0},EO],[f1+.2,{o:1,x:0,y:0}],[f1+.8,{o:0,x:24,y:14},IO]]);
    track(fchip,[[f0+.4,{o:0,y:8}],[f0+.8,{o:1,y:0},EO],[f1,{o:1,y:0}],[f1+.3,{o:0,y:-6}]]);}
  };
- life('A',.3,false);life('B',1.5,false);life('C',2.7,true);life('D',4.9,false);
+ life('A');life('B');life('C',true);life('D');
  host.prepend(box);
  if(reduce){ // the finished fleet, no motion
-  Object.values(units).forEach(u=>u.p.forEach(e=>e.style.opacity=1));Object.values(checks).forEach(e=>e.style.opacity=1);Object.values(feet).forEach(e=>e.style.opacity=1);
+  Object.values(parts).forEach(q=>{[q.p0,q.p1,q.p2,q.ck].forEach(e=>e.style.opacity=1);q.d2.style.opacity=0;});Object.values(feet).forEach(e=>e.style.opacity=1);
   Object.values(chips).forEach(c=>{c.el.style.opacity=1;c.dot.style.background='#6b56eb';});return;}
  const anims=tracks.map(t=>t[1]?build(t):t[0].animate(t[2],{duration:T*1000,iterations:Infinity,fill:'both'}));
  anims.forEach(a=>{a.pause();a.currentTime=0;});
