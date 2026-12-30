@@ -1,3 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.93" height="20.59" viewBox="0 0 34.93 20.59" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path id="node lid" d="M33.05 8.29L33.95 9.01L34.43 9.85V10.74L33.95 11.58L33.05 12.29L20.93 19.29L19.69 19.81L18.23 20.09H16.7L15.24 19.81L14 19.29L1.87 12.29L0.97 11.58L0.5 10.74V9.85L0.97 9.01L1.87 8.29L14 1.29L15.24 0.77L16.7 0.5H18.23L19.69 0.77L20.93 1.29L33.05 8.29Z" fill="white" stroke-linejoin="round" stroke="#C9C9D1"/>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.93" height="20.59" viewBox="0 0 34.93 20.59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(-19.500 -819.500)"><g id="TMP 1102:1283">
+<path id="node lid_2" d="M35.8174 820.664C36.4474 820.3 37.4794 820.3 38.1094 820.664L53.3374 829.456C53.5504 829.579 53.5504 829.781 53.3374 829.904L38.1094 838.696C37.4794 839.06 36.4474 839.06 35.8174 838.696L20.5894 829.904C20.3764 829.781 20.3764 829.579 20.5894 829.456L35.8174 820.664Z" fill="white" stroke-width="0.5" stroke="#C9C9D1" />
+</g>
+</g>
 </svg>
